@@ -111,7 +111,7 @@ cd LLM-SQLi-Trace
 
 # Decompress the dataset and check it
 gunzip -k dataset/LLM-SQLi-Trace-v2.1.jsonl.gz
-sha256sum dataset/LLM-SQLi-Trace-v2.1.jsonl
+sha256sum dataset/LLM-SQLi-Trace-v2.1.jsonl      # on macOS: shasum -a 256 dataset/LLM-SQLi-Trace-v2.1.jsonl
 # 2e81c54ba1bc566133f0ac6317beb09342992172bd8bf6b814f3ab767c064cad
 
 # Recompute the main results from the released model answers (standard library only)
