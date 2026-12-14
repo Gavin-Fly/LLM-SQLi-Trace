@@ -1,6 +1,6 @@
 cff-version: 1.2.0
-message: "If you use LLM-SQLi-Trace, please cite it as below."
-title: "LLM-SQLi-Trace: Evaluating Large Language Models in SQL Injection Defense for Web Security"
+message: "If you use LLM-SQLi-Trace, please cite the paper below."
+title: "LLM-SQLi-Trace"
 type: dataset
 version: "2.1"
 date-released: "2026-12-14"
@@ -10,12 +10,17 @@ authors:
   - family-names: Gao
     given-names: Feixiang
     affiliation: University of Canberra
-  - family-names: Alem
-    given-names: Yibeltal F.
-    affiliation: University of Canberra
-  - family-names: Ullah
-    given-names: Abu Barkat
-    affiliation: University of Canberra
-  - family-names: Abu Alsheikh
-    given-names: Mohammad
-    affiliation: University of Canberra
+preferred-citation:
+  type: article
+  title: "Evaluating Large Language Models in SQL Injection Defense for Web Security"
+  status: submitted
+  year: 2026
+  authors:
+    - family-names: Gao
+      given-names: Feixiang
+    - family-names: Alem
+      given-names: Yibeltal F.
+    - family-names: Ullah
+      given-names: Abu Barkat
+    - family-names: Abu Alsheikh
+      given-names: Mohammad
