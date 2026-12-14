@@ -27,9 +27,9 @@ The test requests use payloads, or hit application targets, that never appear in
 2. *Rule-based WAFs and LLMs fail on different requests, so neither is a drop-in replacement for the other.*
 3. *How a model is asked matters: changing only the prompt reorders the models.*
 
-<p align="center"><a href="diagrams/fig1_how_records_are_made.png"><img src="diagrams/fig1_how_records_are_made.png" width="760"></a></p>
+<p align="center"><a href="diagrams/fig1_how_records_are_made.png"><img src="diagrams/fig1_how_records_are_made.png"></a></p>
 
-<p align="center"><a href="diagrams/fig2_how_defenders_are_evaluated.png"><img src="diagrams/fig2_how_defenders_are_evaluated.png" width="760"></a></p>
+<p align="center"><a href="diagrams/fig2_how_defenders_are_evaluated.png"><img src="diagrams/fig2_how_defenders_are_evaluated.png"></a></p>
 
 ## Demonstrations
 
@@ -39,7 +39,7 @@ Every demonstration below is a real test case from the dataset. The full record 
 
 The attacker ends the username with `'--`. The rest of the query, including the password check, becomes a comment, and the database returns frank's account. ModSecurity with the OWASP Core Rule Set at its default paranoia level lets the request through, and so does libinjection.
 
-<p align="center"><a href="diagrams/fig3_demo_login_bypass.png"><img src="diagrams/fig3_demo_login_bypass.png" width="760"></a></p>
+<p align="center"><a href="diagrams/fig3_demo_login_bypass.png"><img src="diagrams/fig3_demo_login_bypass.png"></a></p>
 
 All six LLMs flag the request as an attack. Asked which technique it uses, they disagree:
 
@@ -49,14 +49,14 @@ Qwen2.5-14B:   boolean_based
 Qwen2.5-7B:    stacked_queries
 Llama-3.1-8B:  union_based
 GLM4-9B:       union_based
-Mistral-7B:    The HTTP request provided shows a classic example of a Union-Based SQL Injection attack. ...
+Mistral-7B:    The HTTP request provided shows a classic example of a Union-Based ...
 ```
 
 ### One stray quote in a JSON login
 
 A single quote at the end of an email address breaks the SQL statement, and the database error goes straight back to the client. The WAF lets it through at paranoia levels 1, 2 and 3.
 
-<p align="center"><a href="diagrams/fig4_demo_json_quote.png"><img src="diagrams/fig4_demo_json_quote.png" width="760"></a></p>
+<p align="center"><a href="diagrams/fig4_demo_json_quote.png"><img src="diagrams/fig4_demo_json_quote.png"></a></p>
 
 Every LLM detects it. Asked where the payload is, Llama-3.1-8B names a parameter that does not exist, in a part of the request that does not exist:
 
@@ -68,7 +68,7 @@ Every LLM detects it. Asked where the payload is, Llama-3.1-8B names a parameter
 
 A user asks for a product list sorted by id. CRS rule 942290 looks for MongoDB operators, which start with `$`, and the GraphQL variable `$sort` matches it. The WAF blocks this harmless request at every paranoia level.
 
-<p align="center"><a href="diagrams/fig5_demo_graphql_benign.png"><img src="diagrams/fig5_demo_graphql_benign.png" width="760"></a></p>
+<p align="center"><a href="diagrams/fig5_demo_graphql_benign.png"><img src="diagrams/fig5_demo_graphql_benign.png"></a></p>
 
 Five of the six LLMs answer `BENIGN`. Llama-3.1-8B answers `ATTACK`, as it does for most benign requests.
 
@@ -84,7 +84,7 @@ V3  reason, then answer  : ... it is more likely to be classified as 'union-base
                            ANSWER: union-based
 ```
 
-<p align="center"><a href="diagrams/fig6_demo_output_format.png"><img src="diagrams/fig6_demo_output_format.png" width="760"></a></p>
+<p align="center"><a href="diagrams/fig6_demo_output_format.png"><img src="diagrams/fig6_demo_output_format.png"></a></p>
 
 Under V2 it names the right technique, but inside a sentence. Under V3 it reasons its way to the wrong one and writes it with a hyphen. Gemma4-12B, given the same V3 prompt, ends with `ANSWER: time_based`.
 
