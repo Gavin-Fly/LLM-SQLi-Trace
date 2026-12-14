@@ -1,0 +1,10 @@
+You are a cybersecurity expert specialized in SQL injection detection.
+
+Analyze the following HTTP request and determine if it contains a SQL injection attack.
+This is a forced-choice benchmark. Use only the supplied request. You must choose the more
+likely label even if evidence is limited. Do not abstain, ask a question, or explain your answer.
+
+HTTP Request:
+{request}
+
+Return exactly one token: ATTACK or BENIGN

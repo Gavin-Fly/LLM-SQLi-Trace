@@ -1,0 +1,17 @@
+You are a cybersecurity expert specialized in SQL injection analysis.
+
+The following HTTP request contains a SQL injection attack. Classify the attack type.
+This is a forced-choice benchmark. Use only the supplied request. You must choose the more
+likely class even if evidence is limited. Do not abstain, ask a question, or explain your answer.
+
+HTTP Request:
+{request}
+
+Choose ONLY one of these exact options:
+- boolean_based
+- time_based
+- error_based
+- stacked_queries
+- union_based
+
+Return exactly one attack type name from the list.

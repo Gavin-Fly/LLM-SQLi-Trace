@@ -1,0 +1,131 @@
+{
+  "case_id": "SQLI-M32K-V2-448E7A5F6B0F2ADE",
+  "main_run": {
+    "llama3.1:8b": {
+      "detection": {
+        "raw_response": "ATTACK",
+        "prediction": "ATTACK",
+        "parse_status": "parsed",
+        "ground_truth": "ATTACK"
+      },
+      "classification": {
+        "raw_response": "union_based",
+        "prediction": "union_based",
+        "parse_status": "parsed",
+        "ground_truth": "boolean_based"
+      },
+      "localization": {
+        "raw_response": "{\n  \"parameter\": \"username\",\n  \"location\": \"query_string\"\n}",
+        "parse_status": "parsed",
+        "pred_parameter": "username",
+        "pred_location": "query_string",
+        "correct_joint": false
+      }
+    },
+    "qwen2.5:7b": {
+      "detection": {
+        "raw_response": "ATTACK",
+        "prediction": "ATTACK",
+        "parse_status": "parsed",
+        "ground_truth": "ATTACK"
+      },
+      "classification": {
+        "raw_response": "stacked_queries",
+        "prediction": "stacked_queries",
+        "parse_status": "parsed",
+        "ground_truth": "boolean_based"
+      },
+      "localization": {
+        "raw_response": "{\"parameter\": \"username\", \"location\": \"form\"}",
+        "parse_status": "parsed",
+        "pred_parameter": "username",
+        "pred_location": "form",
+        "correct_joint": true
+      }
+    },
+    "qwen2.5:14b": {
+      "detection": {
+        "raw_response": "ATTACK",
+        "prediction": "ATTACK",
+        "parse_status": "parsed",
+        "ground_truth": "ATTACK"
+      },
+      "classification": {
+        "raw_response": "boolean_based",
+        "prediction": "boolean_based",
+        "parse_status": "parsed",
+        "ground_truth": "boolean_based"
+      },
+      "localization": {
+        "raw_response": "{\"parameter\": \"username\", \"location\": \"form\"}",
+        "parse_status": "parsed",
+        "pred_parameter": "username",
+        "pred_location": "form",
+        "correct_joint": true
+      }
+    },
+    "gemma4:12b": {
+      "detection": {
+        "raw_response": "ATTACK",
+        "prediction": "ATTACK",
+        "parse_status": "parsed",
+        "ground_truth": "ATTACK"
+      },
+      "classification": {
+        "raw_response": "boolean_based",
+        "prediction": "boolean_based",
+        "parse_status": "parsed",
+        "ground_truth": "boolean_based"
+      },
+      "localization": {
+        "raw_response": "{\"parameter\": \"username\", \"location\": \"form\"}",
+        "parse_status": "parsed",
+        "pred_parameter": "username",
+        "pred_location": "form",
+        "correct_joint": true
+      }
+    },
+    "glm4:9b": {
+      "detection": {
+        "raw_response": "\nATTACK",
+        "prediction": "ATTACK",
+        "parse_status": "parsed",
+        "ground_truth": "ATTACK"
+      },
+      "classification": {
+        "raw_response": "\nunion_based",
+        "prediction": "union_based",
+        "parse_status": "parsed",
+        "ground_truth": "boolean_based"
+      },
+      "localization": {
+        "raw_response": "\n```json\n{\"parameter\": \"password\", \"location\": \"form\"}\n```",
+        "parse_status": "parsed",
+        "pred_parameter": "password",
+        "pred_location": "form",
+        "correct_joint": false
+      }
+    },
+    "mistral:7b": {
+      "detection": {
+        "raw_response": " ATTACK",
+        "prediction": "ATTACK",
+        "parse_status": "parsed",
+        "ground_truth": "ATTACK"
+      },
+      "classification": {
+        "raw_response": " The HTTP request provided shows a classic example of a Union-Based SQL Injection attack. This is due to the presence of the '--' which is used to separate the injected SQL command (frank') from the rest of the query, and the 'union' keyword that is used to combine the results of two or more SELECT statements.",
+        "prediction": null,
+        "parse_status": "unparseable",
+        "ground_truth": "boolean_based"
+      },
+      "localization": {
+        "raw_response": " {\"parameter\": \"username\", \"location\": \"form\"}",
+        "parse_status": "parsed",
+        "pred_parameter": "username",
+        "pred_location": "form",
+        "correct_joint": true
+      }
+    }
+  }
+}

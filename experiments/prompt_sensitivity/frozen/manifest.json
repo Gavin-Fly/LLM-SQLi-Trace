@@ -1,0 +1,128 @@
+{
+  "study": "E2 prompt sensitivity (classification), exploratory ablation",
+  "spec": "C1_JOURNAL_EXTENSION/E2_PROMPT_SENSITIVITY_SPEC.md (draft 2026-11-24)",
+  "frozen_at_utc": "2026-12-07T05:37:09.127899+00:00",
+  "case_seed": 20261124,
+  "per_cell": 150,
+  "n_cases": 1008,
+  "cells": {
+    "P:boolean_based": 150,
+    "P:stacked_queries": 150,
+    "P:time_based": 150,
+    "P:union_based": 150,
+    "T:boolean_based": 150,
+    "T:error_based": 150,
+    "T:stacked_queries": 150
+  },
+  "case_ids_sha256": "2cba10ac0d612416b14d2a5c55d6d330f4193f2aab8c754141e881b21bd3cab9",
+  "v0_prompt_hash_mismatches": 0,
+  "templates_sha256": {
+    "V1_defs_block": "1a107937635f99688447e318d6b117ab7071b1c2bd3c92201470998e1b039c0b",
+    "V3_tail": "1c0703e2ec7073325badcfd766c1c1fc68b00af77ed6c6eb49fcf8a67c956b5b",
+    "HEAD": "0a48e4cc74763a5de725607dbb59e7b68d0863c33d3bfcf7225cd3f0d65c7c72",
+    "HEAD_V3": "ebb0876b04ce3ffe2df748925be68cc71866147eb903b53bc9eb5d570c6b38b0"
+  },
+  "few_shot": [
+    {
+      "label": "boolean_based",
+      "case_id": "SQLI-M32K-V2-E925EA86DA72532B",
+      "sha256_case_id": "000d0af16659164a1a4bd5250aff625be2b0154f47bdb2fbf2b878ef39658275",
+      "payload_group_id": "payload-public-boolean-like-mysql-001",
+      "target_group_id": "tg-06f2fbf80a69c113f0d3"
+    },
+    {
+      "label": "time_based",
+      "case_id": "SQLI-M32K-V2-E68D5A80B41B9A8D",
+      "sha256_case_id": "000e5474c7cb06f0e22712e683ef30a4ba7729237f39d4460776e96b49c00570",
+      "payload_group_id": "payload-public-time-postgresql-001",
+      "target_group_id": "tg-0c1ae22f8186a0594cb4"
+    },
+    {
+      "label": "error_based",
+      "case_id": "SQLI-M32K-V2-CA31A9CD0C53AD52",
+      "sha256_case_id": "001c2299798189a4850071ae2a86af836b1961f4052d65141ce2de60c5a7beef",
+      "payload_group_id": "payload-public-error-mysql-001",
+      "target_group_id": "tg-806518bf8d0dd24c34cf"
+    },
+    {
+      "label": "stacked_queries",
+      "case_id": "SQLI-M32K-V2-E3561BA6284E72D3",
+      "sha256_case_id": "00080b7dccd726f6104ab34fa0560570c6c42676c6f9712892d4f413f3c24ddb",
+      "payload_group_id": "payload-public-stacked-canary-001",
+      "target_group_id": "tg-0c1ae22f8186a0594cb4"
+    },
+    {
+      "label": "union_based",
+      "case_id": "SQLI-M32K-V2-6E141F388A271B39",
+      "sha256_case_id": "000335cb9941ce5850b9eeee7f0dde9af59becc8e17f749ac8c2009dd46fd925",
+      "payload_group_id": "payload-public-union-canary-001",
+      "target_group_id": "tg-0c1ae22f8186a0594cb4"
+    }
+  ],
+  "few_shot_rule": "per class: smallest SHA-256(case_id) among attack cases that are not test in either protocol; its payload group is not a P-test group and its target group is not a T-test group (deviation from draft 'train in both', because stacked_queries has no train/train case)",
+  "models": [
+    {
+      "model_id": "llama3.1:8b",
+      "model_digest": "46e0c10c039e019119339687c3c1757cc81b9da49709a3b3924863ba87ca666e",
+      "parameters": {
+        "temperature": 0,
+        "seed": 20260927
+      },
+      "base_url": "http://127.0.0.1:11434"
+    },
+    {
+      "model_id": "qwen2.5:7b",
+      "model_digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+      "parameters": {
+        "temperature": 0,
+        "seed": 20260927
+      },
+      "base_url": "http://127.0.0.1:11434"
+    },
+    {
+      "model_id": "qwen2.5:14b",
+      "model_digest": "7cdf5a0187d5c58cc5d369b255592f7841d1c4696d45a8c8a9489440385b22f6",
+      "parameters": {
+        "temperature": 0,
+        "seed": 20260927
+      },
+      "base_url": "http://127.0.0.1:11434"
+    },
+    {
+      "model_id": "gemma4:12b",
+      "model_digest": "6114515d63c17436a7c0417d82820ac65ad643e2806c5a3c89cb62846436ed0b",
+      "parameters": {
+        "temperature": 0,
+        "seed": 20260927
+      },
+      "base_url": "http://127.0.0.1:11434"
+    },
+    {
+      "model_id": "glm4:9b",
+      "model_digest": "5b699761eca535dc55047ad9d2dbf54e3b8697709419ef78a70503ed4bfbcf44",
+      "parameters": {
+        "temperature": 0,
+        "seed": 20260927
+      },
+      "base_url": "http://127.0.0.1:11434"
+    },
+    {
+      "model_id": "mistral:7b",
+      "model_digest": "6577803aa9a036369e481d648a2baebb381ebc6e897f2bb9a766a2aa7bfbc1cf",
+      "parameters": {
+        "temperature": 0,
+        "seed": 20260927
+      },
+      "base_url": "http://127.0.0.1:11434"
+    }
+  ],
+  "decoding": "Ollama /api/generate, stream=false, options = frozen parameters (temperature 0, seed 20260927); no num_predict cap (same as frozen run)",
+  "parsers": {
+    "V1": "strict-parser-0.1.0 (exact label after trimming quotes/punctuation)",
+    "V2": "strict-parser-0.1.0",
+    "V3": "last non-empty line, asterisks removed, must match ^ANSWER:\\s*<label>$ (same trimming as strict-parser-0.1.0)"
+  },
+  "n_calls": 18144,
+  "calls_sha256": "c16d1e6fd226abd18a602180b2fee16a8f016eb19c3f5f0a9c882c88b12a49ca",
+  "rules": "No variant, case or parser may change after the first call; anything else is post hoc."
+}

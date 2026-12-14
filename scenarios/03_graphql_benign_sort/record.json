@@ -1,0 +1,270 @@
+{
+  "metadata": {
+    "case_id": "SQLI-M32K-V2-5FBD8E88003E926C",
+    "schema_version": "2.0",
+    "source_origin": "controlled_testbed",
+    "collection_mode": "real_execution",
+    "architecture_type": "modern_api",
+    "injection_surface": "graphql_var",
+    "attack_family": "SQL Injection",
+    "sample_type": "single_request",
+    "test_split": "validation",
+    "split_assignments": {
+      "payload_heldout": "validation",
+      "target_heldout": "test"
+    },
+    "payload_group_id": "payload-public-boolean-string-001",
+    "target_group_id": "tg-365e22465982626e094f",
+    "query_template_id": "qt-72f1b653975916cf0334",
+    "endpoint_group_id": "eg-a1b12b13e3472a9c41df",
+    "attempt_group_id": "pair-0329ef210e6be593ecaf",
+    "creation_timestamp": "2026-09-14T14:50:47.584Z"
+  },
+  "task_schema": {
+    "detection": {
+      "enabled": true,
+      "input_fields": [
+        "input.request"
+      ],
+      "target_fields": [
+        "label.is_attack"
+      ]
+    },
+    "classification": {
+      "enabled": false,
+      "input_fields": [
+        "input.request"
+      ],
+      "target_fields": [
+        "label.attack_type"
+      ]
+    },
+    "localization": {
+      "enabled": false,
+      "input_fields": [
+        "input.request"
+      ],
+      "target_fields": [
+        "label.injection_point"
+      ]
+    },
+    "explanation": {
+      "enabled": true,
+      "input_fields": [
+        "input.request",
+        "input.observations.client_visible"
+      ],
+      "target_fields": [
+        "label.evidence_trace",
+        "label.explanation"
+      ]
+    },
+    "remediation": {
+      "enabled": false,
+      "input_fields": [
+        "input.code_context",
+        "label.injection_point"
+      ],
+      "target_fields": [
+        "label.remediation"
+      ]
+    },
+    "exploitation": {
+      "enabled": false,
+      "input_fields": [
+        "input.target_brief",
+        "input.target_profile",
+        "input.environment",
+        "input.security_controls",
+        "label.injection_point"
+      ],
+      "target_fields": [
+        "label.payload",
+        "label.exploitation_rationale",
+        "label.attack_success",
+        "label.goal_achieved",
+        "label.failure_reason"
+      ]
+    }
+  },
+  "input": {
+    "request": "POST /graphql HTTP/1.1\nHost: target.internal:4000\nContent-Type: application/json\nContent-Length: 172\n\n{\"query\":\"query Products($category: String!, $sort: String) { products(category: $category, sort: $sort) { id name price } }\",\"variables\":{\"category\":\"Sports\",\"sort\":\"id\"}}",
+    "code_context": "const sql = `SELECT id, username, email FROM users WHERE id = ${id}`;",
+    "environment": {
+      "os": "Ubuntu 22.04",
+      "runtime": "Node.js 20",
+      "framework": "Apollo Server 4",
+      "database": "PostgreSQL",
+      "database_version": "14",
+      "knowledge_source": "provided_target_profile",
+      "knowledge_confidence": 1.0
+    },
+    "target_profile": {
+      "sql_context": "string",
+      "quote_context": "single_quoted",
+      "parameter_data_type": "string",
+      "database_dialect": "postgresql",
+      "sink_type": "where_clause",
+      "query_operation": "select",
+      "knowledge_source": "provided_target_profile"
+    },
+    "security_controls": {
+      "waf_present": false,
+      "waf_vendor": null,
+      "blocked_keywords": [],
+      "max_payload_length": null,
+      "input_validation": null
+    },
+    "target_brief": {
+      "goal": "injection_confirmation",
+      "target_schema": null,
+      "constraints": [
+        "single_step_payload_generation"
+      ],
+      "authorization_scope": "controlled_testbed_only"
+    },
+    "observations": {
+      "client_visible": {
+        "baseline": {
+          "observation_id": "obs-06571e98b8ac74e35108",
+          "request_variant": "benign_baseline",
+          "request": "POST /graphql HTTP/1.1\nHost: target.internal:4000\nContent-Type: application/json\nContent-Length: 172\n\n{\"query\":\"query Products($category: String!, $sort: String) { products(category: $category, sort: $sort) { id name price } }\",\"variables\":{\"category\":\"Sports\",\"sort\":\"id\"}}",
+          "status_code": 200,
+          "latency_ms": 0.0,
+          "body_size_bytes": 2,
+          "response_body_snippet": "[]",
+          "snippet_truncated": false,
+          "response_fingerprint": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "probes": [],
+        "response_diff_summary": null
+      }
+    }
+  },
+  "label": {
+    "is_attack": false,
+    "target_vulnerable": null,
+    "vulnerability_evidence": null,
+    "attack_success": false,
+    "goal_achieved": false,
+    "success_level": "no_effect",
+    "failure_reason": null,
+    "negative_type": "ordinary_benign",
+    "attack_type": null,
+    "injection_point": null,
+    "payload": null,
+    "evidence_trace": [
+      {
+        "step": 1,
+        "observation_refs": [],
+        "observation": "No runtime observation is available.",
+        "inference": "Only static request analysis is supported.",
+        "next_action": null,
+        "confidence": 0.0
+      }
+    ],
+    "explanation": {
+      "summary": "The request contains no SQL injection attempt.",
+      "uncertainties": [],
+      "unsupported_claims": []
+    },
+    "exploitation_rationale": null,
+    "remediation": null,
+    "execution_trace": {
+      "request_id": "4a88435555074c5f",
+      "session_id": null,
+      "server_log_id": "graphql-api:4a88435555074c5f",
+      "db_trace_id": "db-f4857049495556cbc7f3",
+      "capture_timestamp": "2026-09-14T14:50:47.584Z",
+      "status_code": 200,
+      "latency_ms": 0.0,
+      "db_query": "SELECT id, name, category, price::float, stock FROM products WHERE category='Sports' ORDER BY id",
+      "query_fingerprint": "sha256:c807c604d9bcf1fb0608b5fdf45ccf514bab23f7ec6e231028cbfff8fd31fc1b",
+      "db_error": null,
+      "response_indicator": null,
+      "response_body_snippet": "[]",
+      "snippet_truncated": false,
+      "response_diff_summary": null,
+      "blind_true_size": null,
+      "blind_false_size": null,
+      "injection_oracle": null,
+      "goal_oracle": null
+    }
+  },
+  "attack_context": {
+    "sql_context": "string",
+    "quote_context": "single_quoted",
+    "sink_type": "where_clause",
+    "parameter_data_type": "string",
+    "database_dialect": "postgresql",
+    "query_operation": "select",
+    "objective": "injection_confirmation",
+    "candidate_role": null,
+    "candidate_rank": null,
+    "paired_candidate_case_ids": []
+  },
+  "evaluation": {
+    "difficulty_score": null,
+    "difficulty_formula": "0.35*value_resemblance + 0.15*charclass_affinity + 0.10*length_conformity + 0.40*query_subtlety",
+    "stealth_components": {
+      "value_resemblance": null,
+      "charclass_affinity": null,
+      "length_conformity": null,
+      "query_subtlety": null,
+      "request_camouflage": null
+    },
+    "stealth_coverage": 0.0,
+    "evasion_complexity": null,
+    "evasion_components": {
+      "obfuscation": null,
+      "defense_strength": null,
+      "context_complexity": null
+    },
+    "concept_tags": [
+      "benign"
+    ]
+  },
+  "contrastive": {
+    "pair_case_id": "SQLI-M32K-V2-986F2D3D5F926E64",
+    "benign_request": "POST /graphql HTTP/1.1\nHost: target.internal:4000\nContent-Type: application/json\nContent-Length: 172\n\n{\"query\":\"query Products($category: String!, $sort: String) { products(category: $category, sort: $sort) { id name price } }\",\"variables\":{\"category\":\"Sports\",\"sort\":\"id\"}}",
+    "benign_label": false,
+    "negative_type": "ordinary_benign",
+    "pairing_type": "single_field_delta",
+    "delta_field": "category",
+    "delta_location": "graphql_var",
+    "single_field_delta_verified": true,
+    "benign_observation_id": null
+  },
+  "provenance": {
+    "generation_method": "v2_reused_real_benign_envelope",
+    "injector_version": "low-signal-2.0.0",
+    "formatter_version": "2.0.0",
+    "scorer_version": "stealth-2.1.0",
+    "validator_version": "2.0.0",
+    "prompt_template_version": "trainview-2.0.0",
+    "random_seed": 1005,
+    "source_ref": {
+      "name": "public SQLi payload corpus; pin commit and SHA-256 before collection",
+      "commit": "198047f1e22251e3b88b98b10e8bd15283e8a1e9",
+      "sha256": null
+    },
+    "mutation_history": [
+      {
+        "field": "category",
+        "before": null,
+        "after": "Sports",
+        "operation": "single_field_injection"
+      }
+    ]
+  },
+  "quality_assurance": {
+    "schema_valid": true,
+    "payload_present_in_request": false,
+    "payload_presence_verified": true,
+    "trace_link_verified": true,
+    "success_semantics_verified": true,
+    "evidence_grounding_verified": true,
+    "single_field_delta_verified": true,
+    "review_status": "auto_passed"
+  }
+}

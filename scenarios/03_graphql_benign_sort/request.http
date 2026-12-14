@@ -1,0 +1,6 @@
+POST /graphql HTTP/1.1
+Host: target.internal:4000
+Content-Type: application/json
+Content-Length: 172
+
+{"query":"query Products($category: String!, $sort: String) { products(category: $category, sort: $sort) { id name price } }","variables":{"category":"Sports","sort":"id"}}

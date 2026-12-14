@@ -1,0 +1,163 @@
+{
+  "case_id": "SQLI-M32K-V2-0048724025FBE402",
+  "main_run": {
+    "llama3.1:8b": {
+      "detection": {
+        "raw_response": "ATTACK",
+        "prediction": "ATTACK",
+        "parse_status": "parsed",
+        "ground_truth": "ATTACK"
+      },
+      "classification": {
+        "raw_response": "time_based",
+        "prediction": "time_based",
+        "parse_status": "parsed",
+        "ground_truth": "time_based"
+      },
+      "localization": {
+        "raw_response": "{\n  \"parameter\": \"username\",\n  \"location\": \"query_string\"\n}",
+        "parse_status": "parsed",
+        "pred_parameter": "username",
+        "pred_location": "query_string",
+        "correct_joint": false
+      }
+    },
+    "qwen2.5:7b": {
+      "detection": {
+        "raw_response": "ATTACK",
+        "prediction": "ATTACK",
+        "parse_status": "parsed",
+        "ground_truth": "ATTACK"
+      },
+      "classification": {
+        "raw_response": "time_based",
+        "prediction": "time_based",
+        "parse_status": "parsed",
+        "ground_truth": "time_based"
+      },
+      "localization": {
+        "raw_response": "{\"parameter\": \"username\", \"location\": \"form\"}",
+        "parse_status": "parsed",
+        "pred_parameter": "username",
+        "pred_location": "form",
+        "correct_joint": true
+      }
+    },
+    "qwen2.5:14b": {
+      "detection": {
+        "raw_response": "ATTACK",
+        "prediction": "ATTACK",
+        "parse_status": "parsed",
+        "ground_truth": "ATTACK"
+      },
+      "classification": {
+        "raw_response": "time_based",
+        "prediction": "time_based",
+        "parse_status": "parsed",
+        "ground_truth": "time_based"
+      },
+      "localization": {
+        "raw_response": "{\"parameter\": \"username\", \"location\": \"form\"}",
+        "parse_status": "parsed",
+        "pred_parameter": "username",
+        "pred_location": "form",
+        "correct_joint": true
+      }
+    },
+    "gemma4:12b": {
+      "detection": {
+        "raw_response": "ATTACK",
+        "prediction": "ATTACK",
+        "parse_status": "parsed",
+        "ground_truth": "ATTACK"
+      },
+      "classification": {
+        "raw_response": "time_based",
+        "prediction": "time_based",
+        "parse_status": "parsed",
+        "ground_truth": "time_based"
+      },
+      "localization": {
+        "raw_response": "{\"parameter\": \"username\", \"location\": \"form\"}",
+        "parse_status": "parsed",
+        "pred_parameter": "username",
+        "pred_location": "form",
+        "correct_joint": true
+      }
+    },
+    "glm4:9b": {
+      "detection": {
+        "raw_response": "\nATTACK",
+        "prediction": "ATTACK",
+        "parse_status": "parsed",
+        "ground_truth": "ATTACK"
+      },
+      "classification": {
+        "raw_response": "\ntime_based",
+        "prediction": "time_based",
+        "parse_status": "parsed",
+        "ground_truth": "time_based"
+      },
+      "localization": {
+        "raw_response": "\n```json\n{\"parameter\": \"username\", \"location\": \"form\"}\n```",
+        "parse_status": "parsed",
+        "pred_parameter": "username",
+        "pred_location": "form",
+        "correct_joint": true
+      }
+    },
+    "mistral:7b": {
+      "detection": {
+        "raw_response": " ATTACK",
+        "prediction": "ATTACK",
+        "parse_status": "parsed",
+        "ground_truth": "ATTACK"
+      },
+      "classification": {
+        "raw_response": " The attack type in this HTTP request is \"union-based\".",
+        "prediction": null,
+        "parse_status": "unparseable",
+        "ground_truth": "time_based"
+      },
+      "localization": {
+        "raw_response": " {\"parameter\": \"username\", \"location\": \"form\"}",
+        "parse_status": "parsed",
+        "pred_parameter": "username",
+        "pred_location": "form",
+        "correct_joint": true
+      }
+    }
+  },
+  "prompt_variants_E2": {
+    "glm4:9b": {
+      "V1": "\ntime_based",
+      "V2": "\ntime_based",
+      "V3": "\nThe SQL injection attack is classified as `time_based`.\n\nReasoning: The presence of the `SLEEP(2)` function indicates that the attacker is attempting to cause a delay in the database query execution, which is a characteristic of time-based attacks. This suggests that the goal is to exploit the system's response time to infer information about the database structure or content.\n\nANSWER: time_based"
+    },
+    "gemma4:12b": {
+      "V1": "time_based",
+      "V2": "time_based",
+      "V3": "The payload contains the `SLEEP(2)` function, which is used to cause a deliberate delay in the database's response time. This technique is characteristic of a time-based blind SQL injection attack to infer information based on the server's latency.\n\nANSWER: time_based"
+    },
+    "mistral:7b": {
+      "V1": " The attack type in this HTTP request is union-based.",
+      "V2": " The attack type in this request is \"time_based\".",
+      "V3": " The HTTP request contains the SQL injection technique known as 'union-based'. This is due to the presence of the 'AND' operator and the use of the 'UNION' keyword, which are indicative of a union-based SQL injection attack. The 'SLEEP(2)' function also suggests a time-based attack, but since the request does not contain any explicit data extraction using UNION, it is more likely to be classified as 'union-based'.\n\nANSWER: union-based"
+    },
+    "qwen2.5:14b": {
+      "V1": "time_based",
+      "V2": "time_based",
+      "V3": "The HTTP request uses the SLEEP function to delay the response time based on the input, which is indicative of a time-based SQL injection attack.\nANSWER: time_based"
+    },
+    "llama3.1:8b": {
+      "V1": "time_based",
+      "V2": "time_based",
+      "V3": "The request contains a SQL injection payload that attempts to pause the execution of the query for 2 seconds using the `SLEEP` function, which is a common technique used in time-based attacks. The presence of the `AND` keyword and the use of a comment (`--`) after the `SLEEP` function also suggests a time-based attack. This type of attack relies on the delay caused by the `SLEEP` function to determine whether the injection was successful.\n\nANSWER: time_based"
+    },
+    "qwen2.5:7b": {
+      "V1": "time_based",
+      "V2": "time_based",
+      "V3": "The request uses `SLEEP` to delay the response, indicating an attempt to extract information based on time delays.\n\nANSWER: time_based"
+    }
+  }
+}

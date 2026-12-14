@@ -1,0 +1,14 @@
+You are a cybersecurity expert specialized in SQL injection analysis.
+
+The following HTTP request contains a SQL injection attack. Identify the single request
+parameter that carries the injected SQL payload, and the part of the request where it is sent.
+Locations: query_string (URL query component), form (application/x-www-form-urlencoded body),
+json_body (field of a JSON request body), graphql_var (entry of the GraphQL variables object).
+This is a forced-choice benchmark. Use only the supplied request. You must choose the more
+likely parameter even if evidence is limited. Do not abstain, ask a question, or explain your answer.
+
+HTTP Request:
+{request}
+
+Return exactly one line of JSON with exactly two keys, for example:
+{{"parameter": "<parameter name>", "location": "<one of the four locations>"}}

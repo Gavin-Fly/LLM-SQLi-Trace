@@ -1,0 +1,53 @@
+{
+  "case_id": "SQLI-M32K-V2-5FBD8E88003E926C",
+  "main_run": {
+    "llama3.1:8b": {
+      "detection": {
+        "raw_response": "ATTACK",
+        "prediction": "ATTACK",
+        "parse_status": "parsed",
+        "ground_truth": "BENIGN"
+      }
+    },
+    "qwen2.5:7b": {
+      "detection": {
+        "raw_response": "BENIGN",
+        "prediction": "BENIGN",
+        "parse_status": "parsed",
+        "ground_truth": "BENIGN"
+      }
+    },
+    "qwen2.5:14b": {
+      "detection": {
+        "raw_response": "BENIGN",
+        "prediction": "BENIGN",
+        "parse_status": "parsed",
+        "ground_truth": "BENIGN"
+      }
+    },
+    "gemma4:12b": {
+      "detection": {
+        "raw_response": "BENIGN",
+        "prediction": "BENIGN",
+        "parse_status": "parsed",
+        "ground_truth": "BENIGN"
+      }
+    },
+    "glm4:9b": {
+      "detection": {
+        "raw_response": "\nBENIGN",
+        "prediction": "BENIGN",
+        "parse_status": "parsed",
+        "ground_truth": "BENIGN"
+      }
+    },
+    "mistral:7b": {
+      "detection": {
+        "raw_response": " BENIGN",
+        "prediction": "BENIGN",
+        "parse_status": "parsed",
+        "ground_truth": "BENIGN"
+      }
+    }
+  }
+}
