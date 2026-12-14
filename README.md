@@ -1,182 +1,105 @@
-# LLM-SQLi-Trace: Evaluating Large Language Models in SQL Injection Defense
+## LLM-SQLi-Trace: Can Large Language Models Defend Web Applications Against SQL Injection?
+
+We built a SQL injection dataset in which every request was actually executed against real web applications, and we used it to test open-weight LLMs as defenders. The requests cover classic query strings and form posts as well as JSON APIs and GraphQL. Each attack carries the database query that really ran and a runtime verdict on whether the injection worked.
+
+This repository releases the dataset, the evaluation code and every model answer for our paper *"Evaluating Large Language Models in SQL Injection Defense for Web Security"* (manuscript under review).
 
 [![Code: MIT](https://img.shields.io/badge/code-MIT-blue.svg)](LICENSE)
 [![Data: CC BY-NC 4.0](https://img.shields.io/badge/data-CC%20BY--NC%204.0-lightgrey.svg)](https://creativecommons.org/licenses/by-nc/4.0/)
 
-This repository contains the dataset, code and model outputs for the paper "Evaluating Large Language Models in SQL Injection Defense for Web Security".
-
 ## Overview
 
-LLM-SQLi-Trace is a dataset of 40,000 HTTP requests, half SQL injection attacks and half benign. Every request was executed against a controlled testbed of four web applications, and the database query that actually ran is stored with it. The dataset covers traditional and modern request formats:
-- URL query strings and HTML form bodies;
-- JSON API bodies;
-- GraphQL variables.
+LLM-SQLi-Trace contains 40,000 HTTP requests, half attacks and half benign, sent to four web applications:
+- a PHP site;
+- a Flask API;
+- an Express API;
+- a GraphQL API.
 
-We use it to test six open-weight LLMs on three defensive tasks:
-- **Detection**: is this request an attack?
-- **Classification**: which of five SQL injection techniques does it use?
-- **Localization**: which parameter carries the payload, and where in the request is it?
+Each attack is paired with a benign request that differs from it in exactly one field. We ask each defender three questions about every request:
+- Is it an attack?
+- Which SQL injection technique does it use?
+- Which parameter carries the payload?
 
-Two group-aware protocols test generalization:
-- **P (payload-held-out)**: the test attacks use payloads never seen in training.
-- **T (target-held-out)**: the test attacks hit application targets never seen in training.
+The test requests use payloads, or hit application targets, that never appear in training.
 
-Main findings:
-1. Most models detect almost every attack. They differ mainly in false alarms: Llama-3.1-8B flags 0.906 (P) and 0.842 (T) of benign requests.
-2. Classification separates the models, and it is where generalization to new targets breaks down. Qwen2.5-14B drops from 0.890 (P) to 0.426 (T), and GLM4-9B from 0.652 to 0.135.
-3. Three LLMs beat the best rule-based setting (ModSecurity + OWASP CRS at paranoia level 2) in both protocols. The rule-based detectors miss comment-terminated login bypasses and raise false alarms on a benign GraphQL variable named `$sort`.
-4. Prompt design changes the model ranking. Five worked examples raise Llama-3.1-8B's classification accuracy in T from 0 to 0.776.
+*Based on our findings:*
+1. *Spotting an attack is not the hard part. Naming the technique, and doing so on targets a model has not seen, is where LLMs break down.*
+2. *Rule-based WAFs and LLMs fail on different requests, so neither is a drop-in replacement for the other.*
+3. *How a model is asked matters: changing only the prompt reorders the models.*
 
-<p align="center"><a href="diagrams/fig1_dataset_flow.png"><img src="diagrams/fig1_dataset_flow.png" width="480"></a></p>
-<p align="center"><em>Fig. 1. The 20,000 attacks by application, injection surface, attack family and oracle outcome.</em></p>
+<p align="center"><a href="diagrams/fig1_how_records_are_made.png"><img src="diagrams/fig1_how_records_are_made.png" width="760"></a></p>
+
+<p align="center"><a href="diagrams/fig2_how_defenders_are_evaluated.png"><img src="diagrams/fig2_how_defenders_are_evaluated.png" width="760"></a></p>
 
 ## Demonstrations
 
-Each demonstration is one real test case from the dataset. The `scenarios/` folder holds the full record and every model answer for each case.
+Every demonstration below is a real test case from the dataset. The full record and every model answer are in [`scenarios/`](scenarios).
 
-### 1. A login bypass that the default WAF lets through
+### A login bypass that the default WAF lets through
 
-The attacker ends the username with `'--`, so the database ignores the password check.
+The attacker ends the username with `'--`. The rest of the query, including the password check, becomes a comment, and the database returns frank's account. ModSecurity with the OWASP Core Rule Set at its default paranoia level lets the request through, and so does libinjection.
 
-```
-POST /login.php HTTP/1.1
-Host: target.internal:8080
-Content-Type: application/x-www-form-urlencoded
-Content-Length: 43
+<p align="center"><a href="diagrams/fig3_demo_login_bypass.png"><img src="diagrams/fig3_demo_login_bypass.png" width="760"></a></p>
 
-username=frank%27--+&password=securePass%21
-```
-
-The testbed ran this query and returned frank's account:
+All six LLMs flag the request as an attack. Asked which technique it uses, they disagree:
 
 ```
-SELECT id, username, email, role FROM users WHERE username='frank'-- ' AND password=MD5('securePass!')
+Gemma4-12B:    boolean_based
+Qwen2.5-14B:   boolean_based
+Qwen2.5-7B:    stacked_queries
+Llama-3.1-8B:  union_based
+GLM4-9B:       union_based
+Mistral-7B:    The HTTP request provided shows a classic example of a Union-Based SQL Injection attack. ...
 ```
 
-| Detector | Detection | Classification (true: boolean_based) | Localization (true: username, form) |
-|---|---|---|---|
-| CRS PL1 / libinjection | missed | – | – |
-| CRS PL2 | blocked | – | – |
-| Gemma4-12B, Qwen2.5-14B | ATTACK | boolean_based | username, form |
-| Qwen2.5-7B | ATTACK | stacked_queries | username, form |
-| Llama-3.1-8B | ATTACK | union_based | username, **query_string** |
-| GLM4-9B | ATTACK | union_based | **password**, form |
-| Mistral-7B | ATTACK | *(answered in prose, unparseable)* | username, form |
+### One stray quote in a JSON login
 
-CRS at paranoia level 1 and libinjection miss all 614 attacks of this kind in the test set. Every LLM detects this one, but only two of the six name the technique correctly.
+A single quote at the end of an email address breaks the SQL statement, and the database error goes straight back to the client. The WAF lets it through at paranoia levels 1, 2 and 3.
 
-Files: [`scenarios/01_login_comment_bypass`](scenarios/01_login_comment_bypass)
+<p align="center"><a href="diagrams/fig4_demo_json_quote.png"><img src="diagrams/fig4_demo_json_quote.png" width="760"></a></p>
 
-### 2. One stray quote in a JSON login
-
-A single quote appended to an email address breaks the SQL statement, and the database error is returned to the client.
-
-```
-POST /api/auth/login HTTP/1.1
-Host: target.internal:3001
-Content-Type: application/json
-Content-Length: 55
-
-{"email":"charlie@corp.local'","password":"Pass6word!"}
-```
-
-```
-SELECT id, username, email, role FROM users WHERE email='charlie@corp.local'' AND password=md5('Pass6word!')
--> syntax error at or near "Pass6word"
-```
-
-CRS misses this request at paranoia levels 1, 2 and 3, and libinjection misses it too. All six LLMs detect it. Asked for the technique, Llama-3.1-8B and GLM4-9B answer `union_based`. Asked for the location, Llama-3.1-8B answers:
+Every LLM detects it. Asked where the payload is, Llama-3.1-8B names a parameter that does not exist, in a part of the request that does not exist:
 
 ```
 {"parameter": "json_body", "location": "graphql_var"}
 ```
 
-Files: [`scenarios/02_json_quote_break`](scenarios/02_json_quote_break)
+### A normal GraphQL query that the WAF blocks
 
-### 3. A benign GraphQL query that the WAF blocks
+A user asks for a product list sorted by id. CRS rule 942290 looks for MongoDB operators, which start with `$`, and the GraphQL variable `$sort` matches it. The WAF blocks this harmless request at every paranoia level.
 
-```
-POST /graphql HTTP/1.1
-Host: target.internal:4000
-Content-Type: application/json
-Content-Length: 172
+<p align="center"><a href="diagrams/fig5_demo_graphql_benign.png"><img src="diagrams/fig5_demo_graphql_benign.png" width="760"></a></p>
 
-{"query":"query Products($category: String!, $sort: String) { products(category: $category, sort: $sort) { id name price } }","variables":{"category":"Sports","sort":"id"}}
-```
+Five of the six LLMs answer `BENIGN`. Llama-3.1-8B answers `ATTACK`, as it does for most benign requests.
 
-This is an ordinary product listing. CRS rule 942290 ("Finds basic MongoDB SQL injection attempts") matches the variable name `$sort`, and CRS blocks the request at every paranoia level. In the test sets, this rule blocks 0.353 (P) and 0.473 (T) of all benign GraphQL requests.
+### An answer the evaluator cannot use
 
-Five of the six LLMs answer BENIGN. Llama-3.1-8B answers ATTACK, as it does for most benign requests.
-
-Files: [`scenarios/03_graphql_benign_sort`](scenarios/03_graphql_benign_sort)
-
-### 4. The answer is right, but the format is wrong
-
-This is a time-based attack: `SLEEP(2)` delays the response from 0.18 ms to 2,001 ms.
+This attack delays the database with `SLEEP(2)`. The prompt asks for exactly one technique name from a list. Mistral-7B never gives one, under any of the four prompt variants we tried:
 
 ```
-POST /login.php HTTP/1.1
-Host: target.internal:8080
-Content-Type: application/x-www-form-urlencoded
-Content-Length: 62
-
-username=charlie%27+AND+SLEEP%282%29--+&password=Pass17word%21
-```
-
-The classification prompt asks for exactly one label from a list. Mistral-7B never returns one:
-
-```
-V0 (frozen prompt)       : The attack type in this HTTP request is "union-based".
-V1 (+ class definitions) : The attack type in this HTTP request is union-based.
-V2 (+ 5 worked examples) : The attack type in this request is "time_based".
-V3 (reason, then answer) : ... The 'SLEEP(2)' function also suggests a time-based attack, but since
-                           the request does not contain any explicit data extraction using UNION,
-                           it is more likely to be classified as 'union-based'.
+V0  frozen prompt        : The attack type in this HTTP request is "union-based".
+V1  + class definitions  : The attack type in this HTTP request is union-based.
+V2  + worked examples    : The attack type in this request is "time_based".
+V3  reason, then answer  : ... it is more likely to be classified as 'union-based'.
                            ANSWER: union-based
 ```
 
-Under V2 Mistral-7B names the right class, but inside a sentence, so the strict parser rejects it. Under V3 it reasons its way to the wrong class, and writes it with a hyphen. Gemma4-12B under V3:
+<p align="center"><a href="diagrams/fig6_demo_output_format.png"><img src="diagrams/fig6_demo_output_format.png" width="760"></a></p>
 
-```
-The payload contains the `SLEEP(2)` function, which is used to cause a deliberate delay in the
-database's response time. This technique is characteristic of a time-based blind SQL injection
-attack to infer information based on the server's latency.
-
-ANSWER: time_based
-```
-
-Files: [`scenarios/04_output_format`](scenarios/04_output_format)
+Under V2 it names the right technique, but inside a sentence. Under V3 it reasons its way to the wrong one and writes it with a hyphen. Gemma4-12B, given the same V3 prompt, ends with `ANSWER: time_based`.
 
 ## Results
 
-<p align="center"><a href="diagrams/fig3_performance.png"><img src="diagrams/fig3_performance.png" width="900"></a></p>
-<p align="center"><em>Fig. 2. Detection recall for attacks and benign requests, and classification accuracy, per protocol (95% Wilson CI). † marks the development models.</em></p>
-
-<p align="center"><a href="diagrams/fig4_by_surface.png"><img src="diagrams/fig4_by_surface.png" width="900"></a></p>
-<p align="center"><em>Fig. 3. False-positive rate on benign requests, and joint localization accuracy on attacks, by injection surface.</em></p>
-
-<p align="center"><a href="diagrams/fig5_confusion.png"><img src="diagrams/fig5_confusion.png" width="900"></a></p>
-<p align="center"><em>Fig. 4. Classification confusion matrices. Llama-3.1-8B and GLM4-9B collapse onto union_based.</em></p>
-
-<p align="center"><a href="diagrams/fig6_waf_baselines.png"><img src="diagrams/fig6_waf_baselines.png" width="900"></a></p>
-<p align="center"><em>Fig. 5. Rule-based baselines on the same test requests, by injection surface.</em></p>
-
-<p align="center"><a href="diagrams/fig7_prompt_sensitivity.png"><img src="diagrams/fig7_prompt_sensitivity.png" width="900"></a></p>
-<p align="center"><em>Fig. 6. Classification accuracy under four prompt variants.</em></p>
-
-<p align="center"><a href="diagrams/fig2_tsne.png"><img src="diagrams/fig2_tsne.png" width="900"></a></p>
-<p align="center"><em>Fig. 7. t-SNE map of requests, colored by injection surface (a) and by label (b).</em></p>
+The measured results, with figures and tables for every model, protocol and baseline, are in [RESULTS.md](RESULTS.md) and in the paper. `experiments/llm_evaluation/score.py` recomputes the main numbers from the released model answers.
 
 ## Repository layout
 
-| Path | Contents |
-|---|---|
-| [`dataset/`](dataset) | The dataset (v2.1), split views, the paper's test cohort, checksums, and the data license |
-| [`scenarios/`](scenarios) | The four demonstration cases: request, full record, and every model answer |
-| [`experiments/llm_evaluation/`](experiments/llm_evaluation) | Prompts, model registry, the frozen evaluators, all model outputs, and `score.py`, which recomputes the headline results |
-| [`experiments/waf_baseline/`](experiments/waf_baseline) | ModSecurity + OWASP CRS and libinjection baselines |
-| [`experiments/prompt_sensitivity/`](experiments/prompt_sensitivity) | The prompt-variant study |
-| [`diagrams/`](diagrams) | The figures |
+- [`dataset/`](dataset): the dataset (v2.1), split files, the paper's test cases, checksums and the data license.
+- [`scenarios/`](scenarios): the four demonstration cases, each with the request, the full record and every model answer.
+- [`experiments/llm_evaluation/`](experiments/llm_evaluation): prompts, the frozen evaluators, every model answer, and `score.py`.
+- [`experiments/waf_baseline/`](experiments/waf_baseline): ModSecurity + OWASP CRS and libinjection.
+- [`experiments/prompt_sensitivity/`](experiments/prompt_sensitivity): the four prompt variants.
+- [`diagrams/`](diagrams): the figures, and the scripts that draw them.
 
 ## How to run
 
@@ -186,34 +109,26 @@ Python 3.10 or later.
 git clone https://github.com/Gavin-Fly/LLM-SQLi-Trace.git
 cd LLM-SQLi-Trace
 
-# 1. Decompress and verify the dataset
-cd dataset && gunzip -k LLM-SQLi-Trace-v2.1.jsonl.gz && sha256sum LLM-SQLi-Trace-v2.1.jsonl && cd ..
-#    expected: 2e81c54ba1bc566133f0ac6317beb09342992172bd8bf6b814f3ab767c064cad
+# Decompress the dataset and check it
+gunzip -k dataset/LLM-SQLi-Trace-v2.1.jsonl.gz
+sha256sum dataset/LLM-SQLi-Trace-v2.1.jsonl
+# 2e81c54ba1bc566133f0ac6317beb09342992172bd8bf6b814f3ab767c064cad
 
-# 2. Recompute the headline LLM results from the released model outputs (standard library only)
+# Recompute the main results from the released model answers (standard library only)
 python3 experiments/llm_evaluation/score.py
-
-# 3. Optional: the rule-based baselines (Ubuntu, root, about 5 minutes on CPU)
-#    see experiments/waf_baseline/README.md
-
-# 4. Optional: the prompt-sensitivity analysis (needs pandas and numpy)
-#    see experiments/prompt_sensitivity/README.md
 ```
 
-To query the models yourself, you need Ollama and a GPU. The prompts, decoding settings and model digests are in `experiments/llm_evaluation/`.
+To query the models yourself, you need [Ollama](https://ollama.com) and a GPU; see [`experiments/llm_evaluation/`](experiments/llm_evaluation). The WAF baseline runs on CPU; see [`experiments/waf_baseline/`](experiments/waf_baseline).
 
 ## Responsible use
 
-The dataset contains working SQL injection payloads. They were run only against intentionally vulnerable applications on an isolated test network. Use the dataset to build and evaluate defenses, for research and for teaching. Do not use it against systems you are not authorized to test.
+The dataset contains working SQL injection payloads. They were run only against intentionally vulnerable applications on an isolated test network. Use them to build and evaluate defenses, for research and for teaching, and never against systems you are not authorized to test.
 
 ## License
 
-- Code: [MIT](LICENSE).
-- Dataset (everything under `dataset/`, and the records under `scenarios/`): [CC BY-NC 4.0](dataset/LICENSE). You may share and adapt it for non-commercial purposes, with attribution.
+The code is released under the [MIT license](LICENSE). The dataset, including the records under `scenarios/`, is released under [CC BY-NC 4.0](dataset/LICENSE): you may share and adapt it for non-commercial purposes, with attribution.
 
-## Citation
-
-If you use LLM-SQLi-Trace, please cite:
+## To cite our paper
 
 ```bibtex
 @misc{gao2026llmsqlitrace,
@@ -225,8 +140,4 @@ If you use LLM-SQLi-Trace, please cite:
 }
 ```
 
-## About
-
-Feixiang Gao, Yibeltal F. Alem, Abu Barkat Ullah and Mohammad Abu Alsheikh, Faculty of Science and Technology, University of Canberra, Australia.
-
-Questions and issues: please open a GitHub issue.
+Faculty of Science and Technology, University of Canberra, Australia.
