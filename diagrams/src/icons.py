@@ -20,7 +20,11 @@ def svg(w, h, body):
             f'<rect width="{w}" height="{h}" fill="white"/>{body}</svg>')
 
 
+FONT_SCALE = 1.0
+
+
 def text(x, y, s, size=15, weight="normal", fill=INK, anchor="middle", family=None, style=""):
+    size = size * FONT_SCALE
     fam = f' font-family="{family}"' if family else ""
     s = s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
     return (f'<text x="{x}" y="{y}" font-size="{size}" font-weight="{weight}" fill="{fill}" '
