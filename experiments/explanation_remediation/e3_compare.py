@@ -3,8 +3,8 @@ example values (built with e3_build.py --neutral-example). Post hoc.
 
 python3 e3_compare.py frozen frozen_neutral   (raw/*.jsonl must be unpacked in both)
 
-Writes analysis/robustness.csv. The original run is scored with the pre-registered parser. The
-neutral run is scored with both the pre-registered parser ("strict") and e3_lenient.lenient, which
+Writes analysis/robustness.csv. The original run is scored with the original parser (fixed before that run). The
+neutral run is scored with both that parser ("strict") and e3_lenient.lenient, which
 repairs formatting slips that the neutral specification caused (';' between keys, unquoted
 evidence names, a missing closing brace).
 """

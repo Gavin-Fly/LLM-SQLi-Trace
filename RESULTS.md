@@ -95,7 +95,7 @@ Explanation: 901 attacks (500 succeeded, 401 failed); the model sees the attack 
 | GLM4-9B | 0.637 | 0.813 | 0.461 | 8 |
 | Mistral-7B | 0.674 | 0.733 | 0.415 | 2 |
 
-In 75% of the false success claims, the cited evidence is a database error. Removing the example answer from the prompt did not change this: false claims rose from 917 to 1,074, and 70% still cite a database error.
+In 75% of the false success claims, the cited evidence is a database error. The prompt contained an example answer of this kind, so we re-ran the task without it: false claims rose from 917 to 1,074 (1,061 with the strict parser), and 70% still cite a database error. The table and figure show the original run.
 
 <p align="center"><img src="diagrams/results/explain_fix.png" width="900"></p>
 <p align="center"><em>(a) Successful attacks called failed (left) and failed attacks called successful (right). (b) Outcome of each model's fixes for the 11 vulnerable query patterns.</em></p>
