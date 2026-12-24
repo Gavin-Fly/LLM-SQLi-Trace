@@ -20,12 +20,15 @@ Each attack is paired with a benign request that differs from it in exactly one 
 - Which SQL injection technique does it use?
 - Which parameter carries the payload?
 
+A follow-up study adds the other two defense tasks: deciding from the oracle's evidence whether an attack actually worked, and fixing the vulnerable query.
+
 The test requests use payloads, or hit application targets, that never appear in training.
 
 *Based on our findings:*
 1. *Spotting an attack is not the hard part. Naming the technique, and doing so on targets a model has not seen, is where LLMs break down.*
 2. *Rule-based WAFs and LLMs fail on different requests, so neither is a drop-in replacement for the other.*
 3. *How a model is asked matters: changing only the prompt reorders the models.*
+4. *Detecting an attack is not defending against it: four of the six models often call failed attacks successful, and a fix that blocks the attack can still break the query.*
 
 <p align="center"><a href="diagrams/fig1_threat_model.png"><img src="diagrams/fig1_threat_model.png"></a></p>
 
@@ -99,6 +102,7 @@ The measured results, with figures and tables for every model, protocol and base
 - [`experiments/llm_evaluation/`](experiments/llm_evaluation): prompts, the frozen evaluators, every model answer, and `score.py`.
 - [`experiments/waf_baseline/`](experiments/waf_baseline): ModSecurity + OWASP CRS and libinjection.
 - [`experiments/prompt_sensitivity/`](experiments/prompt_sensitivity): the four prompt variants.
+- [`experiments/explanation_remediation/`](experiments/explanation_remediation): explanation and remediation, with every fix executed in SQLite.
 - [`diagrams/`](diagrams): the figures, and the scripts that draw them.
 
 ## How to run

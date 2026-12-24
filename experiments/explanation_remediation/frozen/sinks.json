@@ -1,0 +1,46 @@
+{
+ "S01": {
+  "code": "SELECT id, username, role FROM users WHERE username='\" . $username . \"' AND password=MD5('\" . $password . \"')",
+  "records": 2084
+ },
+ "S02": {
+  "code": "sql = f\"SELECT id, username FROM users WHERE username='{username}' AND password=MD5('{password}')\"",
+  "records": 2027
+ },
+ "S03": {
+  "code": "const sql = `SELECT id, name, price FROM products WHERE category='${category}' ORDER BY ${sort} LIMIT 100`;",
+  "records": 444
+ },
+ "S04": {
+  "code": "SELECT id, name, price FROM products WHERE category='\" . $category . \"' ORDER BY \" . $sort",
+  "records": 1339
+ },
+ "S05": {
+  "code": "SELECT id, name FROM products WHERE name LIKE '%\" . $q . \"%'",
+  "records": 1038
+ },
+ "S06": {
+  "code": "SELECT id, username, email FROM users WHERE id = \" . $id",
+  "records": 2664
+ },
+ "S07": {
+  "code": "sql = f\"SELECT id, quantity, total_price FROM orders WHERE user_id = {user_id}\"",
+  "records": 2404
+ },
+ "S08": {
+  "code": "const sql = `SELECT id, username, role FROM users WHERE email='${email}' AND password=md5('${password}')`;",
+  "records": 1008
+ },
+ "S09": {
+  "code": "const sql = `SELECT id, username, email FROM users WHERE username LIKE '%${q}%' OR email LIKE '%${q}%'`;",
+  "records": 875
+ },
+ "S10": {
+  "code": "sql = f\"SELECT id, username, email FROM users WHERE username LIKE '%{name}%'\"",
+  "records": 875
+ },
+ "S11": {
+  "code": "const sql = `SELECT id, username, email FROM users WHERE id = ${id}`;",
+  "records": 5242
+ }
+}

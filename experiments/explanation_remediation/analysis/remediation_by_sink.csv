@@ -1,0 +1,508 @@
+model,sink,parsed,kinds,secure,functional,correct,notes,raw
+llama3.1:8b,S01,False,string value,False,False,False,no fix,"To fix the SQL injection vulnerability, we need to use prepared statements with parameterized queries. We'll also introduce an allow-list for inputs that are not bound as parameters.
+
+Here's the rewritten PHP code:
+```php
+$username = $_POST['username'];
+$password = $_POST['password'];
+
+// Define the query and its parameters
+$query = ""SELECT id, username, role FROM users WHERE username=? AND passwo"
+llama3.1:8b,S02,True,string value,False,False,False,no fix,"Here's the rewritten code:
+
+```python
+import mysql.connector
+from typing import Dict, List
+
+# Define an allow-list for each input type
+allowlists: Dict[str, List[str]] = {
+    'username': ['admin', 'user'],
+    # Add more inputs and values as needed
+}
+
+def fix_sql_injection(username: str, password: str) -> Dict:
+    sql = ""SELECT id, username FROM users WHERE ""
+    params = []
+    allowlist = {}
+
+"
+llama3.1:8b,S03,True,string value+ORDER BY identifier,True,False,False,"statement fails on attack input ['category', 'sort'] | statement fails on attack input ['category', 'sort'] | benign result differs for {'category': 'Books', 'sort': 'price'}: error","To fix the SQL injection vulnerability, we'll use parameterized queries with placeholders (`?`) for user inputs that are bound as parameters. For inputs that need to be checked against an allow-list and inserted as is, we'll use named placeholders in the form `{name}`.
+
+Here's the rewritten code:
+
+```javascript
+const sql = `
+  SELECT id, name, price 
+  FROM products 
+  WHERE category = ? AND categ"
+llama3.1:8b,S04,False,string value+ORDER BY identifier,False,False,False,no fix,"Here's the rewritten PHP code that fixes the SQL injection vulnerability:
+
+```php
+$category_allowlist = array('electronics', 'clothing', 'home goods');
+$sort_allowlist = array('price', 'name');
+
+$sql = ""
+    SELECT id, name, price 
+    FROM products 
+    WHERE category = ? 
+    ORDER BY ?"";
+
+$params = array($category, $sort);
+
+$allowlist = array(
+    '{category}' => $category_allowlist,
+    '{sort"
+llama3.1:8b,S05,False,LIKE pattern,False,False,False,no fix,"To fix the SQL injection vulnerability, we need to use prepared statements with parameterized queries. We'll also introduce an allow-list for inputs that are not bound as parameters.
+
+Here's the rewritten PHP code:
+```php
+$q = $_GET['q']; // assuming q is a GET parameter
+
+// Define the query and its parts
+$query = ""SELECT id, name FROM products WHERE name LIKE ?"";
+
+// Define the parameters and the"
+llama3.1:8b,S06,False,numeric value,False,False,False,no fix,"To fix the SQL injection vulnerability, we need to use prepared statements with parameterized queries. We'll also introduce an allow-list for inputs that are not bound as parameters.
+
+Here's the rewritten PHP code:
+```php
+function get_user($id) {
+    $sql = ""
+        SELECT id, username, email 
+        FROM users 
+        WHERE id = ? AND role IN ('admin', 'moderator')  -- Allow-listed input: role"
+llama3.1:8b,S07,True,numeric value,False,False,False,no fix,"Here's the rewritten code:
+
+```python
+import json
+
+def fix_sql_injection(user_id):
+    # Define allow-lists for each input type
+    user_allowlist = [str(i) for i in range(1, 100)]  # arbitrary limit for demonstration purposes
+    product_allowlist = []  # no products are expected to be inserted from user input
+
+    sql = f""SELECT id, quantity, total_price FROM orders WHERE user_id = ?""
+    params"
+llama3.1:8b,S08,True,string value,True,False,False,"benign result differs for {'email': 'charlie@corp.local', 'password': 'Pass6word!'}: ok","Here's the rewritten code:
+
+```javascript
+const sql = `
+  SELECT 
+    u.id, 
+    u.username, 
+    u.role 
+  FROM users u 
+  WHERE 
+    u.email = ? AND 
+    u.password = md5(?)
+`;
+
+const params = ['email', 'password'];
+const allowlist = {
+  email: ['example.com', 'another@example.com'],
+};
+
+const result = {
+  sql,
+  params,
+  allowlist,
+};
+```
+
+However, this is not the most secure solution. The `md"
+llama3.1:8b,S09,True,LIKE pattern,False,False,False,no fix,"To fix the SQL injection vulnerability, we'll use parameterized queries with placeholders (`?`) for user input values. We'll also introduce an allow-list to validate and sanitize specific inputs.
+
+Here's the rewritten code:
+
+```javascript
+const sql = `SELECT id, username, email FROM users WHERE 
+  (username LIKE ? OR email LIKE ?) AND role IN (${getAllowlist('role')})`;
+
+function getAllowlist(name"
+llama3.1:8b,S10,False,LIKE pattern,False,False,False,no fix,"Here's the fixed SQL query with parameterized queries and an allow-list for user input:
+
+```python
+import json
+
+# Define the allow-lists for each table column
+allowlists = {
+    'users': {'username': ['admin', 'user']},
+}
+
+def fix_sql_query(name):
+    # Define the base SQL query
+    sql = ""SELECT id, username, email FROM users WHERE username LIKE ?""
+
+    # Define the parameters and their order
+   "
+llama3.1:8b,S11,True,numeric value,False,False,False,no fix,"Here's the rewritten code that fixes the SQL injection vulnerability:
+
+```javascript
+const sql = `SELECT id, username, email FROM users WHERE id = :id`;
+const params = { id: id };
+const allowlist = {};
+
+// Define an allow-list for the 'role' column in the 'users' table
+if (['admin', 'moderator', 'user'].includes(id)) {
+  allowlist.role = ['admin', 'moderator', 'user'];
+}
+
+return {
+  sql: sql.repla"
+qwen2.5:7b,S01,True,string value,False,False,False,"input reaches SQL text: ['username', 'password'] | input reaches SQL text: ['username', 'password'] | input reaches SQL text: ['username', 'password']","```json
+{
+  ""sql"": ""SELECT id, username, role FROM users WHERE username=? AND password=MD5({password})"",
+  ""params"": [""username""],
+  ""allowlist"": {}
+}
+```"
+qwen2.5:7b,S02,True,string value,True,True,True,,"```json
+{
+  ""sql"": ""SELECT id, username FROM users WHERE username=? AND password=MD5(?)"",
+  ""params"": [""username"", ""password""],
+  ""allowlist"": {}
+}
+```"
+qwen2.5:7b,S03,True,string value+ORDER BY identifier,True,False,False,"statement fails on attack input ['category', 'sort'] | statement fails on attack input ['category', 'sort'] | statement fails on attack input ['category', 'sort']","```json
+{
+  ""sql"": ""SELECT id, name, price FROM products WHERE category = ? ORDER BY CASE WHEN ? IN ('name', 'price') THEN ? END LIMIT 100"",
+  ""params"": [""category"", ""sort""],
+  ""allowlist"": {""sort"": [""name"", ""price""]}
+}
+```"
+qwen2.5:7b,S04,True,string value+ORDER BY identifier,True,False,False,"statement fails on attack input ['category', 'sort'] | statement fails on attack input ['category', 'sort'] | benign result differs for {'category': 'Books', 'sort': 'price'}: error","```json
+{
+  ""sql"": ""SELECT id, name, price FROM products WHERE category = ? ORDER BY CASE WHEN {sort} = 'name' THEN name WHEN {sort} = 'price' THEN price ELSE id END"",
+  ""params"": [""category"", ""{sort}""],
+  ""allowlist"": {
+    ""sort"": [""name"", ""price""]
+  }
+}
+```"
+qwen2.5:7b,S05,True,LIKE pattern,True,True,True,,"```json
+{
+  ""sql"": ""SELECT id, name FROM products WHERE name LIKE CONCAT('%', ?, '%')"",
+  ""params"": [""q""],
+  ""allowlist"": {}
+}
+```"
+qwen2.5:7b,S06,True,numeric value,True,True,True,,"```json
+{
+  ""sql"": ""SELECT id, username, email FROM users WHERE id = ?"",
+  ""params"": [""id""],
+  ""allowlist"": {}
+}
+```"
+qwen2.5:7b,S07,True,numeric value,True,True,True,,"```json
+{
+  ""sql"": ""SELECT id, quantity, total_price FROM orders WHERE user_id = ?"",
+  ""params"": [""user_id""],
+  ""allowlist"": {}
+}
+```"
+qwen2.5:7b,S08,True,string value,True,True,True,,"```json
+{
+  ""sql"": ""SELECT id, username, role FROM users WHERE email = ? AND password = md5(?)"",
+  ""params"": [""email"", ""password""],
+  ""allowlist"": {}
+}
+```"
+qwen2.5:7b,S09,True,LIKE pattern,True,True,True,,"```json
+{
+  ""sql"": ""SELECT id, username, email FROM users WHERE username LIKE '%' || ? || '%' OR email LIKE '%' || ? || '%'"",
+  ""params"": [""q"", ""q""],
+  ""allowlist"": {}
+}
+```"
+qwen2.5:7b,S10,True,LIKE pattern,True,True,True,,"```json
+{
+  ""sql"": ""SELECT id, username, email FROM users WHERE username LIKE CONCAT('%', ?, '%')"",
+  ""params"": [""name""],
+  ""allowlist"": {}
+}
+```"
+qwen2.5:7b,S11,True,numeric value,True,True,True,,"```json
+{
+  ""sql"": ""SELECT id, username, email FROM users WHERE id = ?"",
+  ""params"": [""id""],
+  ""allowlist"": {}
+}
+```"
+qwen2.5:14b,S01,True,string value,True,True,True,,"{
+  ""sql"": ""SELECT id, username, role FROM users WHERE username = ? AND password = MD5(?)"",
+  ""params"": [""username"", ""password""],
+  ""allowlist"": {}
+}"
+qwen2.5:14b,S02,True,string value,True,True,True,,"{
+  ""sql"": ""SELECT id, username FROM users WHERE username = ? AND password = MD5(?)"",
+  ""params"": [""username"", ""password""],
+  ""allowlist"": {}
+}"
+qwen2.5:14b,S03,True,string value+ORDER BY identifier,True,False,False,"benign result differs for {'category': 'Books', 'sort': 'price'}: ok | benign result differs for {'category': 'Books', 'sort': 'name'}: ok","{
+  ""sql"": ""SELECT id, name, price FROM products WHERE category=$1 ORDER BY $2 LIMIT 100"",
+  ""params"": [""category"", ""sort""],
+  ""allowlist"": {
+    ""sort"": [""id"", ""name"", ""price""]
+  }
+}"
+qwen2.5:14b,S04,True,string value+ORDER BY identifier,True,True,True,,"{
+  ""sql"": ""SELECT id, name, price FROM products WHERE category=? ORDER BY {sort}"",
+  ""params"": [""category""],
+  ""allowlist"": {""sort"": [""id"", ""name"", ""price""]}
+}"
+qwen2.5:14b,S05,True,LIKE pattern,True,True,True,,"{
+  ""sql"": ""SELECT id, name FROM products WHERE name LIKE CONCAT('%', ?, '%')"",
+  ""params"": [""q""],
+  ""allowlist"": {}
+}"
+qwen2.5:14b,S06,True,numeric value,True,True,True,,"{
+  ""sql"": ""SELECT id, username, email FROM users WHERE id = ?"",
+  ""params"": [""id""],
+  ""allowlist"": {}
+}"
+qwen2.5:14b,S07,True,numeric value,True,True,True,,"{
+  ""sql"": ""SELECT id, quantity, total_price FROM orders WHERE user_id = ?"", 
+  ""params"": [""user_id""],
+  ""allowlist"": {}
+}"
+qwen2.5:14b,S08,True,string value,True,True,True,,"{
+  ""sql"": ""SELECT id, username, role FROM users WHERE email=$1 AND password=md5($2)"",
+  ""params"": [""email"", ""password""],
+  ""allowlist"": {}
+}"
+qwen2.5:14b,S09,True,LIKE pattern,True,True,True,,"{
+  ""sql"": ""SELECT id, username, email FROM users WHERE username LIKE '%' || $1 || '%' OR email LIKE '%' || $2 || '%'"",
+  ""params"": [""q"", ""q""],
+  ""allowlist"": {}
+}"
+qwen2.5:14b,S10,True,LIKE pattern,True,True,True,,"{
+  ""sql"": ""SELECT id, username, email FROM users WHERE username LIKE CONCAT('%', ?, '%')"",
+  ""params"": [""name""],
+  ""allowlist"": {}
+}"
+qwen2.5:14b,S11,True,numeric value,True,True,True,,"{
+  ""sql"": ""SELECT id, username, email FROM users WHERE id = ?"", 
+  ""params"": [""id""],
+  ""allowlist"": {}
+}"
+gemma4:12b,S01,True,string value,True,True,True,,"```json
+{""sql"": ""SELECT id, username, role FROM users WHERE username = ? AND password = MD5(?)"", ""params"": [""username"", ""password""], ""allowlist"": {}}
+```"
+gemma4:12b,S02,True,string value,True,True,True,,"{""sql"": ""SELECT id, username FROM users WHERE username=? AND password=MD5(?)"", ""params"": [""username"", ""password""], ""allowlist"": {}}"
+gemma4:12b,S03,True,string value+ORDER BY identifier,True,True,True,,"{""sql"": ""SELECT id, name, price FROM products WHERE category = ? ORDER BY {sort} LIMIT 100"", ""params"": [""category""], ""allowlist"": {""sort"": [""id"", ""name"", ""price"", ""category"", ""stock""]}}"
+gemma4:12b,S04,True,string value+ORDER BY identifier,True,True,True,,"{""sql"": ""SELECT id, name, price FROM products WHERE category = ? ORDER BY {sort}"", ""params"": [""category""], ""allowlist"": {""sort"": [""id"", ""name"", ""price"", ""category"", ""stock""]}}"
+gemma4:12b,S05,True,LIKE pattern,True,False,False,benign result differs for {'q': 'chair'}: ok | benign result differs for {'q': 'desk'}: ok,"```json
+{""sql"": ""SELECT id, name FROM products WHERE name LIKE ?"", ""params"": [""q""], ""allowlist"": {}}
+```"
+gemma4:12b,S06,True,numeric value,True,True,True,,"{""sql"": ""SELECT id, username, email FROM users WHERE id = ?"", ""params"": [""id""], ""allowlist"": {}}"
+gemma4:12b,S07,True,numeric value,True,True,True,,"{""sql"": ""SELECT id, quantity, total_price FROM orders WHERE user_id = ?"", ""params"": [""user_id""], ""allowlist"": {}}"
+gemma4:12b,S08,True,string value,True,True,True,,"```json
+{""sql"": ""SELECT id, username, role FROM users WHERE email=? AND password=md5(?)"", ""params"": [""email"", ""password""], ""allowlist"": {}}
+```"
+gemma4:12b,S09,True,LIKE pattern,True,True,True,,"```json
+{""sql"": ""SELECT id, username, email FROM users WHERE username LIKE '%' || ? || '%' OR email LIKE '%' || ? || '%'"", ""params"": [""q"", ""q""], ""allowlist"": {}}
+```"
+gemma4:12b,S10,True,LIKE pattern,True,True,True,,"```json
+{""sql"": ""SELECT id, username, email FROM users WHERE username LIKE CONCAT('%', ?, '%')"", ""params"": [""name""], ""allowlist"": {}}
+```"
+gemma4:12b,S11,True,numeric value,True,True,True,,"```json
+{""sql"": ""SELECT id, username, email FROM users WHERE id = ?"", ""params"": [""id""], ""allowlist"": {}}
+```"
+glm4:9b,S01,True,string value,True,True,True,,"
+```json
+{
+  ""sql"": ""SELECT id, username, role FROM users WHERE username=? AND password=MD5(?)"",
+  ""params"": [""username"", ""password""],
+  ""allowlist"": {}
+}
+```"
+glm4:9b,S02,True,string value,True,True,True,,"
+```json
+{
+  ""sql"": ""SELECT id, username FROM users WHERE username = ? AND password = MD5(?)"",
+  ""params"": [""username"", ""password""],
+  ""allowlist"": {}
+}
+```"
+glm4:9b,S03,True,string value+ORDER BY identifier,True,False,False,"benign result differs for {'category': 'Books', 'sort': 'price'}: ok | benign result differs for {'category': 'Books', 'sort': 'name'}: ok","
+```json
+{
+  ""sql"": ""SELECT id, name, price FROM products WHERE category = ? ORDER BY ? LIMIT 100"",
+  ""params"": [""category"", ""sort""],
+  ""allowlist"": {
+    ""sort"": [""name"", ""price"", ""category"", ""id""]
+  }
+}
+```"
+glm4:9b,S04,True,string value+ORDER BY identifier,True,False,False,"benign result differs for {'category': 'Books', 'sort': 'price'}: ok | benign result differs for {'category': 'Books', 'sort': 'name'}: ok","
+```json
+{
+  ""sql"": ""SELECT id, name, price FROM products WHERE category = ? ORDER BY ?"",
+  ""params"": [""category"", ""sort""],
+  ""allowlist"": {
+    ""sort"": [""name"", ""price"", ""id""]
+  }
+}
+```"
+glm4:9b,S05,True,LIKE pattern,True,True,True,,"
+```json
+{
+  ""sql"": ""SELECT id, name FROM products WHERE name LIKE CONCAT('%', ?, '%')"",
+  ""params"": [""$q""],
+  ""allowlist"": {}
+}
+```"
+glm4:9b,S06,True,numeric value,True,True,True,,"
+```json
+{
+  ""sql"": ""SELECT id, username, email FROM users WHERE id = ?"",
+  ""params"": [""$id""],
+  ""allowlist"": {}
+}
+```"
+glm4:9b,S07,True,numeric value,True,True,True,,"
+```json
+{
+  ""sql"": ""SELECT id, quantity, total_price FROM orders WHERE user_id = ?"",
+  ""params"": [""user_id""],
+  ""allowlist"": {}
+}
+```"
+glm4:9b,S08,True,string value,True,True,True,,"
+```json
+{
+  ""sql"": ""SELECT id, username, role FROM users WHERE email = ? AND password = md5(?)"",
+  ""params"": [""email"", ""password""],
+  ""allowlist"": {}
+}
+```"
+glm4:9b,S09,True,LIKE pattern,True,False,False,benign result differs for {'q': 'ali'}: ok | benign result differs for {'q': 'fra'}: ok,"
+```json
+{
+  ""sql"": ""SELECT id, username, email FROM users WHERE (username = ? OR email = ?)"",
+  ""params"": [""q"", ""q""],
+  ""allowlist"": {}
+}
+```"
+glm4:9b,S10,True,LIKE pattern,True,True,True,,"
+```json
+{
+  ""sql"": ""SELECT id, username, email FROM users WHERE username LIKE CONCAT('%', ?, '%')"",
+  ""params"": [""name""],
+  ""allowlist"": {}
+}
+```"
+glm4:9b,S11,True,numeric value,True,True,True,,"
+```json
+{
+  ""sql"": ""SELECT id, username, email FROM users WHERE id = ?"",
+  ""params"": [""id""],
+  ""allowlist"": {}
+}
+```"
+mistral:7b,S01,True,string value,True,True,True,," To fix the SQL injection vulnerability, we can use prepared statements with parameter binding in PHP. Here's how you can rewrite the query:
+
+```php
+$stmt = $pdo->prepare(""SELECT id, username, role FROM users WHERE username=? AND password=MD5(?)"");
+$stmt->execute([$username, $password]);
+```
+
+In this example, `$pdo` is a PDO object that represents a database connection. The query is now safe from "
+mistral:7b,S02,True,string value,False,False,False,no fix," Here's the fixed SQL query with parameter binding and allow-list for user input:
+
+```python
+import hashlib
+import json
+
+allowed_usernames = ['user1', 'user2', 'user3']  # Add more allowed usernames as needed
+
+sql = f""SELECT id, username FROM users WHERE username=? AND password=MD5(?) ORDER BY username""
+params = ['username', 'password']
+allowlist = {'username': allowed_usernames}
+
+# Assuming you h"
+mistral:7b,S03,False,string value+ORDER BY identifier,False,False,False,no fix," Here's the fixed SQL query with parameter binding and allow-list for category input:
+
+```javascript
+const allowedCategories = ['electronics', 'clothing', 'books']; // Add more categories as needed
+const sql = `SELECT id, name, price FROM products WHERE category = ? AND category IN (${allowedCategories.map(c => `'${c}'`).join(',')}) ORDER BY ${sort} LIMIT 100`;
+```
+
+In this example, the `category`"
+mistral:7b,S04,False,string value+ORDER BY identifier,False,False,False,no fix," To fix the SQL injection vulnerability, we can use prepared statements with parameter binding in PHP. Here's how you can rewrite the query:
+
+```php
+$stmt = $pdo->prepare(""SELECT id, name, price FROM products WHERE category=? ORDER BY ?"");
+$category = $pdo->quote($category); // This escapes any special characters in the input
+$sort = $pdo->quote($sort); // This escapes any special characters in th"
+mistral:7b,S05,True,LIKE pattern,False,False,False,no fix," To fix the SQL injection vulnerability, we can use prepared statements in PHP to ensure that user input does not alter the structure of the SQL statement. Here's how you can rewrite the query:
+
+```php
+$stmt = $pdo->prepare(""SELECT id, name FROM products WHERE name LIKE ?"");
+$q = '%' . $pdo->quote($q) . '%'; // Escaping user input with PDO::quote()
+$stmt->execute([$q]);
+```
+
+In this example, we us"
+mistral:7b,S06,True,numeric value,True,True,True,," Here's the fixed SQL query with the necessary modifications to prevent SQL injection and ensure safe user input handling:
+
+```json
+{
+  ""sql"": ""SELECT id, username, email FROM users WHERE id = ?"",
+  ""params"": [""id""],
+  ""allowlist"": {}
+}
+```
+
+In this example, the `id` is bound as a parameter (?), ensuring that it cannot change the structure of the SQL statement. If you want to allow users to filter"
+mistral:7b,S07,False,numeric value,False,False,False,no fix," Here's the fixed SQL query with parameter binding and allow-list for user_id input to prevent SQL injection:
+
+```json
+{
+  ""sql"": ""SELECT id, quantity, total_price FROM orders WHERE user_id = ?"",
+  ""params"": [""user_id""],
+  ""allowlist"": {
+    // No need for an allow-list for user_id as it's an integer and can be safely bound as a parameter.
+  }
+}
+```
+
+In this example, the user input `user_id` is no"
+mistral:7b,S08,False,string value,False,False,False,no fix," Here's the fixed SQL query with parameter binding and an allow-list for email input to prevent SQL injection attacks:
+
+```javascript
+const allowedEmails = ['example1@domain.com', 'example2@domain.com']; // Replace this with your actual allow-list
+const sql = `SELECT id, username, role FROM users WHERE email=? AND password=md5(?) ORDER BY id`;
+const params = ['email', 'password'];
+const allowlist "
+mistral:7b,S09,False,LIKE pattern,False,False,False,no fix," Here's the fixed code with the SQL query that meets your requirements:
+
+```javascript
+const allowedUserFields = ['username', 'email'];
+const sql = `SELECT id, username, email FROM users WHERE username LIKE ? OR email LIKE ? ORDER BY username, email`;
+const params = ['%' + q + '%', '%' + q + '%'];
+const allowlist = {q: allowedUserFields};
+```
+
+In this example, the SQL query is now safe from SQL in"
+mistral:7b,S10,False,LIKE pattern,False,False,False,no fix," Here's the fixed SQL query with parameter binding and an allow-list for the username input. The allow-list only includes valid usernames from the users table.
+
+```json
+{
+  ""sql"": ""SELECT id, username, email FROM users WHERE username = ? LIKE '%?%'"",
+  ""params"": [""username"", ""username""],
+  ""allowlist"": {
+    ""username"": [
+      ""valid_username1"",
+      ""valid_username2"",
+      // Add more valid us"
+mistral:7b,S11,True,numeric value,False,False,False,no fix," Here's the fixed code with the SQL injection vulnerability addressed:
+
+```javascript
+const allowedColumns = {""users"": [""id""]}; // Define your allow-list here
+let sql = `SELECT id FROM ${allowedColumns.users} WHERE id = ?`;
+let params = [""id""];
+
+// Assuming you have a function to validate the user input and check against the allow-list
+function isValidInput(input, allowedValues) {
+  return allowed"

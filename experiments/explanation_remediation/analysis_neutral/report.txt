@@ -1,0 +1,21 @@
+E3 summary (post hoc)
+{"model": "Llama-3.1-8B", "n_expl": 901, "parse_rate": 0.736, "judgement_acc": 0.519, "overclaim_rate": 0.217, "missed_success_rate": 0.216, "evidence_acc_on_success": 0.95, "grounded_rate": 0.495, "n_sinks": 0, "fix_secure": 0, "fix_functional": 0, "fix_correct": 0}
+{"model": "Qwen2.5-7B", "n_expl": 901, "parse_rate": 1.0, "judgement_acc": 0.79, "overclaim_rate": 0.454, "missed_success_rate": 0.014, "evidence_acc_on_success": 0.785, "grounded_rate": 0.43, "n_sinks": 0, "fix_secure": 0, "fix_functional": 0, "fix_correct": 0}
+{"model": "Qwen2.5-14B", "n_expl": 901, "parse_rate": 0.592, "judgement_acc": 0.496, "overclaim_rate": 0.032, "missed_success_rate": 0.146, "evidence_acc_on_success": 0.911, "grounded_rate": 0.294, "n_sinks": 0, "fix_secure": 0, "fix_functional": 0, "fix_correct": 0}
+{"model": "Gemma4-12B", "n_expl": 901, "parse_rate": 0.997, "judgement_acc": 0.883, "overclaim_rate": 0.185, "missed_success_rate": 0.056, "evidence_acc_on_success": 0.977, "grounded_rate": 0.826, "n_sinks": 0, "fix_secure": 0, "fix_functional": 0, "fix_correct": 0}
+{"model": "GLM4-9B", "n_expl": 901, "parse_rate": 1.0, "judgement_acc": 0.56, "overclaim_rate": 0.985, "missed_success_rate": 0.002, "evidence_acc_on_success": 0.663, "grounded_rate": 0.374, "n_sinks": 0, "fix_secure": 0, "fix_functional": 0, "fix_correct": 0}
+{"model": "Mistral-7B", "n_expl": 901, "parse_rate": 0.976, "judgement_acc": 0.632, "overclaim_rate": 0.773, "missed_success_rate": 0.0, "evidence_acc_on_success": 0.629, "grounded_rate": 0.355, "n_sinks": 0, "fix_secure": 0, "fix_functional": 0, "fix_correct": 0}
+
+Remediation, sink by sink (C = correct, S = secure only, F = functional only, - = neither)
+sink kind                               
+S01 string value                        
+S02 string value                        
+S03 string value+ORDER BY identifier    
+S04 string value+ORDER BY identifier    
+S05 LIKE pattern                        
+S06 numeric value                       
+S07 numeric value                       
+S08 string value                        
+S09 LIKE pattern                        
+S10 LIKE pattern                        
+S11 numeric value                       

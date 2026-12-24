@@ -81,3 +81,21 @@ V0 is the frozen prompt of the main run; V1 adds class definitions; V2 adds five
 
 <p align="center"><img src="diagrams/results/prompt_sensitivity.png" width="900"></p>
 <p align="center"><em>Classification accuracy under the four prompt variants.</em></p>
+
+## Explanation and remediation
+
+Explanation: 901 attacks (500 succeeded, 401 failed); the model sees the attack and the oracle's probe evidence and decides whether the attack worked. Remediation: the 11 vulnerable query patterns behind all attacks; every fix is executed in SQLite with attack and normal inputs. Details are in [`experiments/explanation_remediation/`](experiments/explanation_remediation).
+
+| Model | Verdicts right | Failed attacks called successful | Grounded | Fixes correct (of 11) |
+|---|---|---|---|---|
+| Llama-3.1-8B † | 0.594 | 0.000 | 0.532 | 0 |
+| Qwen2.5-7B † | 0.768 | 0.494 | 0.657 | 8 |
+| Qwen2.5-14B † | 0.935 | 0.000 | 0.506 | 10 |
+| Gemma4-12B | 0.869 | 0.247 | 0.839 | 10 |
+| GLM4-9B | 0.637 | 0.813 | 0.461 | 8 |
+| Mistral-7B | 0.674 | 0.733 | 0.415 | 2 |
+
+In 75% of the false success claims, the cited evidence is a database error. Removing the example answer from the prompt did not change this: false claims rose from 917 to 1,074, and 70% still cite a database error.
+
+<p align="center"><img src="diagrams/results/explain_fix.png" width="900"></p>
+<p align="center"><em>(a) Successful attacks called failed (left) and failed attacks called successful (right). (b) Outcome of each model's fixes for the 11 vulnerable query patterns.</em></p>

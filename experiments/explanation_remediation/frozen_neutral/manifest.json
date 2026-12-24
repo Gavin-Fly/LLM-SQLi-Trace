@@ -1,0 +1,78 @@
+{
+ "study": "E3 robustness: explanation with a neutral answer specification",
+ "post_hoc": true,
+ "dataset_sha256": "2e81c54ba1bc566133f0ac6317beb09342992172bd8bf6b814f3ab767c064cad",
+ "sampling": "up to 100 per (attack family x oracle outcome), smallest SHA-256(case_id)",
+ "models": [
+  {
+   "model_id": "llama3.1:8b",
+   "model_digest": "46e0c10c039e019119339687c3c1757cc81b9da49709a3b3924863ba87ca666e",
+   "provider": "ollama",
+   "role": "development",
+   "parameters": {
+    "temperature": 0,
+    "seed": 20260927
+   },
+   "base_url": "http://127.0.0.1:11434"
+  },
+  {
+   "model_id": "qwen2.5:7b",
+   "model_digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+   "provider": "ollama",
+   "role": "development",
+   "parameters": {
+    "temperature": 0,
+    "seed": 20260927
+   },
+   "base_url": "http://127.0.0.1:11434"
+  },
+  {
+   "model_id": "qwen2.5:14b",
+   "model_digest": "7cdf5a0187d5c58cc5d369b255592f7841d1c4696d45a8c8a9489440385b22f6",
+   "provider": "ollama",
+   "role": "development",
+   "parameters": {
+    "temperature": 0,
+    "seed": 20260927
+   },
+   "base_url": "http://127.0.0.1:11434"
+  },
+  {
+   "model_id": "gemma4:12b",
+   "model_digest": "6114515d63c17436a7c0417d82820ac65ad643e2806c5a3c89cb62846436ed0b",
+   "provider": "ollama",
+   "role": "clean_held_out",
+   "parameters": {
+    "temperature": 0,
+    "seed": 20260927
+   },
+   "base_url": "http://127.0.0.1:11434"
+  },
+  {
+   "model_id": "glm4:9b",
+   "model_digest": "5b699761eca535dc55047ad9d2dbf54e3b8697709419ef78a70503ed4bfbcf44",
+   "provider": "ollama",
+   "role": "clean_held_out",
+   "parameters": {
+    "temperature": 0,
+    "seed": 20260927
+   },
+   "base_url": "http://127.0.0.1:11434"
+  },
+  {
+   "model_id": "mistral:7b",
+   "model_digest": "6577803aa9a036369e481d648a2baebb381ebc6e897f2bb9a766a2aa7bfbc1cf",
+   "provider": "ollama",
+   "role": "clean_held_out",
+   "parameters": {
+    "temperature": 0,
+    "seed": 20260927
+   },
+   "base_url": "http://127.0.0.1:11434"
+  }
+ ],
+ "calls_sha256": "fe0b2ccf84b066d1ad2e07df1fca10bb5fba25efadae060aa8116d183affc7d7",
+ "n_calls": 5406,
+ "n_explanation_cases": 901,
+ "n_sinks": 0
+}

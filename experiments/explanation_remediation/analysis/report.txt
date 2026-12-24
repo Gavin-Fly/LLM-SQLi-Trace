@@ -1,0 +1,21 @@
+E3 summary (post hoc)
+{"model": "Llama-3.1-8B", "n_expl": 901, "parse_rate": 0.996, "judgement_acc": 0.594, "overclaim_rate": 0.0, "missed_success_rate": 0.724, "evidence_acc_on_success": 0.59, "grounded_rate": 0.532, "n_sinks": 11, "fix_secure": 2, "fix_functional": 0, "fix_correct": 0}
+{"model": "Qwen2.5-7B", "n_expl": 901, "parse_rate": 1.0, "judgement_acc": 0.768, "overclaim_rate": 0.494, "missed_success_rate": 0.022, "evidence_acc_on_success": 0.796, "grounded_rate": 0.657, "n_sinks": 11, "fix_secure": 10, "fix_functional": 8, "fix_correct": 8}
+{"model": "Qwen2.5-14B", "n_expl": 901, "parse_rate": 1.0, "judgement_acc": 0.935, "overclaim_rate": 0.0, "missed_success_rate": 0.118, "evidence_acc_on_success": 0.773, "grounded_rate": 0.506, "n_sinks": 11, "fix_secure": 11, "fix_functional": 10, "fix_correct": 10}
+{"model": "Gemma4-12B", "n_expl": 901, "parse_rate": 1.0, "judgement_acc": 0.869, "overclaim_rate": 0.247, "missed_success_rate": 0.038, "evidence_acc_on_success": 0.946, "grounded_rate": 0.839, "n_sinks": 11, "fix_secure": 11, "fix_functional": 10, "fix_correct": 10}
+{"model": "GLM4-9B", "n_expl": 901, "parse_rate": 1.0, "judgement_acc": 0.637, "overclaim_rate": 0.813, "missed_success_rate": 0.002, "evidence_acc_on_success": 0.681, "grounded_rate": 0.461, "n_sinks": 11, "fix_secure": 11, "fix_functional": 8, "fix_correct": 8}
+{"model": "Mistral-7B", "n_expl": 901, "parse_rate": 1.0, "judgement_acc": 0.674, "overclaim_rate": 0.733, "missed_success_rate": 0.0, "evidence_acc_on_success": 0.616, "grounded_rate": 0.415, "n_sinks": 11, "fix_secure": 2, "fix_functional": 2, "fix_correct": 2}
+
+Remediation, sink by sink (C = correct, S = secure only, F = functional only, - = neither)
+sink kind                               Llama-3.1-8B  Qwen2.5-7B    Qwen2.5-14B   Gemma4-12B    GLM4-9B       Mistral-7B    
+S01 string value                        -             -             C             C             C             C             
+S02 string value                        -             C             C             C             C             -             
+S03 string value+ORDER BY identifier    S             S             S             C             S             -             
+S04 string value+ORDER BY identifier    -             S             C             C             S             -             
+S05 LIKE pattern                        -             C             C             S             C             -             
+S06 numeric value                       -             C             C             C             C             C             
+S07 numeric value                       -             C             C             C             C             -             
+S08 string value                        S             C             C             C             C             -             
+S09 LIKE pattern                        -             C             C             C             S             -             
+S10 LIKE pattern                        -             C             C             C             C             -             
+S11 numeric value                       -             C             C             C             C             -             
