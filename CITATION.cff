@@ -12,7 +12,7 @@ authors:
     affiliation: University of Canberra
 preferred-citation:
   type: article
-  title: "Evaluating Large Language Models in SQL Injection Defense for Web Security"
+  title: "End-to-End SQL Injection Defense with Large Language Models"
   status: submitted
   year: 2026
   authors:

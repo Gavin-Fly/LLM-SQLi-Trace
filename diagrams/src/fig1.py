@@ -1,68 +1,61 @@
-"""Figure 1: how each record is made.
+"""Figure 1: threat model (README layout). All example payloads are real attacks from LLM-SQLi-Trace v2.1.
 
-python3 fig1.py          -> fig1_how_records_are_made.svg (with title, for the README)
-python3 fig1.py --paper  -> fig1_paper.svg (no title; the paper's caption replaces it)
+python3 fig1.py -> fig1_threat_model.svg
 """
-import sys
 from icons import *
 
-PAPER = "--paper" in sys.argv
-if PAPER:
-    import icons
-    icons.FONT_SCALE = 1.2
 W = 1000
 b = ""
+b += text(W / 2, 38, "Threat model", size=22, weight="bold")
+b += text(W / 2, 64, "The attacker controls one field of an HTTP request; the defender sees only the raw request",
+          size=15, fill=GREY)
+b += legend(30, 105, [("Attacker", RED), ("Defender", PURPLE), ("Test application", ORANGE)])
 
-# actors
-AX, AY = 120, 250
-UX, UY = 120, 395
-WX, WY = 400, 300
-DX, DY = 640, 300
-OX, OY = 640, 140
-RX, RY = 890, 300
-
-b += legend(30, 105, [("Attacker", RED), ("Benign user", BLUE), ("Test application", ORANGE),
-                      ("Oracle", GREEN)])
-
+# 1. attacker and the four request fields it controls
+AX, AY = 110, 270
 b += attacker(AX, AY)
 b += text(AX, AY + 72, "Attacker", size=15, weight="bold")
-b += user(UX, UY)
-b += text(UX, UY + 58, "Benign user", size=15, weight="bold")
 
-b += webapp(WX, WY)
-b += text(WX, WY + 55, "Test application", size=14, weight="bold")
-b += text(WX, WY + 74, "(one of four, see table)", size=13, fill=GREY)
-b += database(DX, DY)
-b += text(DX, DY + 58, "Database", size=14, weight="bold")
-b += oracle(OX, OY)
-b += text(OX + 52, OY - 22, "Oracle", size=15, weight="bold", anchor="start")
-b += lines(OX + 52, OY, ["response difference, SQL error,", "delay, data marker, side effect"],
-           size=13, anchor="start", fill=GREY)
-b += document(RX, RY)
-b += text(RX, RY + 58, "Labeled record", size=14, weight="bold")
-b += lines(RX, RY + 78, ["request + executed", "query + label"], size=13, fill=GREY)
+fields = [("query string", "?q=x'or 1=1#"),
+          ("form body", "username=frank'--"),
+          ("JSON body", "{\"password\":\"password123'\"}"),
+          ("GraphQL variable", "{\"id\":\"5 AND 1=1\"}")]
+FX, FY, FW = 250, 186, 390
+b += text(FX, FY - 14, "sets any user-controlled field", size=13, fill=GREY, anchor="start")
+for i, (name, ex) in enumerate(fields):
+    y = FY + i * 40
+    b += f'<rect x="{FX}" y="{y}" width="{FW}" height="32" rx="6" fill="#fdecec" stroke="#f3c4c5"/>'
+    b += text(FX + 12, y + 21, name, size=14, weight="bold", anchor="start")
+    b += text(FX + 150, y + 21, ex, size=13, anchor="start", family=MONO, fill=RED)
+FMID = FY + 2 * 40 - 4
+b += step(AX + 50, AY - 6, FX - 10, AY - 6, 1, RED, side=1, dist=24)
 
-# 1: attack request (badge and label above the arrow)
-b += step(AX + 48, AY + 10, WX - 52, WY - 22, 1, RED, side=1, dist=24,
-          label="username=frank'--", label_dist=52, label_kw=dict(fill=RED, family=MONO))
-# 1: benign twin (badge and label below the arrow)
-b += step(UX + 45, UY - 5, WX - 52, WY + 25, 1, BLUE, side=-1, dist=24, dash=True,
-          label="username=user5", label_dist=58, label_kw=dict(fill=BLUE, family=MONO))
-_lx, _ly = side_point(UX + 45, UY - 5, WX - 52, WY + 25, 0.5, 58, -1)
-b += text(_lx, _ly + 24, "(differs in one field)", size=13, fill=GREY)
-# 2: the application sends its SQL query to the database
-b += step(WX + 48, WY, DX - 40, DY, 2, ORANGE, side=1, dist=24,
-          label="sends SQL", label_dist=24, label_side=-1, label_kw=dict(fill=GREY, size=13))
-# 3: oracle observes the executed query and the response
-b += step(DX, DY - 44, OX, OY + 38, 3, GREEN, side=-1, dist=24,
-          label=["observes response", "and database"], label_dist=88, label_side=1,
-          label_kw=dict(fill=GREY, size=13))
-# 4: oracle writes the labeled record
-b += step(OX + 40, OY + 30, RX - 32, RY - 40, 4, GREEN, side=-1, dist=24,
-          label="writes", label_dist=58, label_kw=dict(fill=GREY, size=13))
+# 2. the defender reads the request on its way in
+DX, DY = 840, 262
+b += robot(DX - 46, DY)
+b += waf(DX + 46, DY - 4)
+b += text(DX, DY + 62, "Defender (LLM or WAF)", size=15, weight="bold")
+b += text(DX, DY + 82, "sees only the raw request", size=13, fill=GREY)
+b += step(FX + FW + 10, FMID, DX - 92, FMID, 2, PURPLE, side=1, dist=24)
+
+# 3. a request that is not stopped reaches the application, which builds SQL from it
+RowY = 470
+b += webapp(DX, RowY)
+b += text(DX, RowY + 55, "Application", size=15, weight="bold")
+b += text(DX, RowY + 74, "(one of four, see table)", size=13, fill=GREY)
+b += step(DX, DY + 96, DX, RowY - 42, 3, ORANGE, side=1, dist=24, dash=True,
+          label="if not stopped", label_dist=62, label_side=-1, label_kw=dict(fill=GREY, size=13))
+q, qh = code_box(330, RowY - 32, 380, ["WHERE username='frank'-- '", "  AND password=..."],
+                 size=14, hl=[(0, 22, 27)])
+b += q
+b += arrow(DX - 44, RowY, 716, RowY)
+b += text(520, RowY + qh - 10, "goal: change the SQL the database runs", size=14, fill=RED)
+b += database(170, RowY)
+b += text(170, RowY + 58, "Database", size=15, weight="bold")
+b += arrow(324, RowY, 210, RowY)
 
 # table of the four test applications
-TY = 505
+TY = 615
 cols = [(60, "Application"), (220, "Runtime / framework"), (505, "Database"),
         (665, "Injection surfaces")]
 rows = [("php-app", "PHP 7.4 on Apache 2.4", "MySQL 5.7", "query string, form body"),
@@ -77,14 +70,10 @@ for i, r in enumerate(rows):
     b += text(cols[0][0], y, r[0], size=13, anchor="start", family=MONO, fill=ORANGE, weight="bold")
     for (x, _), v in zip(cols[1:], r[1:]):
         b += text(x, y, v, size=13, anchor="start")
-H = TY + 26 * len(rows) + 34
 
-if PAPER:
-    # no title: shift everything up and drop the top margin
-    out = svg(W, H - 80, f'<g transform="translate(0,-80)">{b}</g>')
-    open("fig1_paper.svg", "w").write(out)
-else:
-    head = text(W / 2, 38, "How each record is made", size=22, weight="bold")
-    head += text(W / 2, 64, "Every request runs on a live testbed, and a runtime oracle records "
-                 "whether the injection took effect", size=15, fill=GREY)
-    open("fig1_how_records_are_made.svg", "w").write(svg(W, H, head + b))
+# out of scope
+OY = TY + 26 * (len(rows) + 1) + 6 + 26
+b += text(W / 2, OY + 6, "Out of scope: second-order injection  ·  non-relational back ends  ·  "
+          "attacks that need a prior authentication bypass", size=13, fill=GREY)
+H = OY + 30
+open("fig1_threat_model.svg", "w").write(svg(W, H, b))

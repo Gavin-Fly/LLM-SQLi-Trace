@@ -6,6 +6,8 @@ For each attack, a runtime oracle records whether the injection took effect, usi
 
 Each attack is paired with a benign request that differs from it in exactly one field.
 
+<p align="center"><a href="../diagrams/fig1_how_records_are_made.png"><img src="../diagrams/fig1_how_records_are_made.png"></a></p>
+
 ## Files
 
 | File | Contents |

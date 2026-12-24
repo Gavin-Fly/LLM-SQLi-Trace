@@ -1,6 +1,6 @@
 # Diagram sources
 
-`fig1.py` to `fig6.py` draw the six diagrams in the main README as SVG; `icons.py` and `flow.py` hold the shared icons and layout. To redraw one:
+`fig1.py` to `fig6.py` draw the six diagrams in the main README as SVG (`fig1.py` is the threat model); `records.py` draws "How each record is made" for `dataset/README.md`; `icons.py` and `flow.py` hold the shared icons and layout. To redraw one:
 
 ```bash
 python3 fig3.py

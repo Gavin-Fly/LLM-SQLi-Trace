@@ -1,8 +1,8 @@
-## LLM-SQLi-Trace: Can Large Language Models Defend Web Applications Against SQL Injection?
+## LLM-SQLi-Trace: End-to-End SQL Injection Defense with Large Language Models
 
 We built a SQL injection dataset in which every request was actually executed against real web applications, and we used it to test open-weight LLMs as defenders. The requests cover classic query strings and form posts as well as JSON APIs and GraphQL. Each attack carries the database query that really ran and a runtime verdict on whether the injection worked.
 
-This repository releases the dataset, the evaluation code and every model answer for our paper *"Evaluating Large Language Models in SQL Injection Defense for Web Security"* (manuscript under review).
+This repository releases the dataset, the evaluation code and every model answer for our paper *"End-to-End SQL Injection Defense with Large Language Models"* (manuscript under review).
 
 [![Code: MIT](https://img.shields.io/badge/code-MIT-blue.svg)](LICENSE)
 [![Data: CC BY-NC 4.0](https://img.shields.io/badge/data-CC%20BY--NC%204.0-lightgrey.svg)](https://creativecommons.org/licenses/by-nc/4.0/)
@@ -27,7 +27,7 @@ The test requests use payloads, or hit application targets, that never appear in
 2. *Rule-based WAFs and LLMs fail on different requests, so neither is a drop-in replacement for the other.*
 3. *How a model is asked matters: changing only the prompt reorders the models.*
 
-<p align="center"><a href="diagrams/fig1_how_records_are_made.png"><img src="diagrams/fig1_how_records_are_made.png"></a></p>
+<p align="center"><a href="diagrams/fig1_threat_model.png"><img src="diagrams/fig1_threat_model.png"></a></p>
 
 <p align="center"><a href="diagrams/fig2_how_defenders_are_evaluated.png"><img src="diagrams/fig2_how_defenders_are_evaluated.png"></a></p>
 
@@ -94,7 +94,7 @@ The measured results, with figures and tables for every model, protocol and base
 
 ## Repository layout
 
-- [`dataset/`](dataset): the dataset (v2.1), split files, the paper's test cases, checksums and the data license.
+- [`dataset/`](dataset): the dataset (v2.1), how each record is made, split files, the paper's test cases, checksums and the data license.
 - [`scenarios/`](scenarios): the four demonstration cases, each with the request, the full record and every model answer.
 - [`experiments/llm_evaluation/`](experiments/llm_evaluation): prompts, the frozen evaluators, every model answer, and `score.py`.
 - [`experiments/waf_baseline/`](experiments/waf_baseline): ModSecurity + OWASP CRS and libinjection.
@@ -132,7 +132,7 @@ The code is released under the [MIT license](LICENSE). The dataset, including th
 
 ```bibtex
 @misc{gao2026llmsqlitrace,
-  title  = {Evaluating Large Language Models in SQL Injection Defense for Web Security},
+  title  = {End-to-End SQL Injection Defense with Large Language Models},
   author = {Gao, Feixiang and Alem, Yibeltal F. and Ullah, Abu Barkat and Abu Alsheikh, Mohammad},
   year   = {2026},
   note   = {Manuscript under review},
