@@ -8,7 +8,7 @@ This page collects the measured results from the paper. Every number can be reco
 
 ## Dataset
 
-<p align="center"><img src="diagrams/results/dataset_flow.png" width="420"></p>
+<p align="center"><img src="diagrams/results/dataset_flow.png" width="900"></p>
 <p align="center"><em>The 20,000 attacks by application, injection surface, attack family and oracle outcome.</em></p>
 
 <p align="center"><img src="diagrams/results/tsne.png" width="900"></p>
